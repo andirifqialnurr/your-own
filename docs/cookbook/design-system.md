@@ -27,6 +27,7 @@ Use this document together with the linked product/security requirements; older 
 - [5. Navigation and core components](#5-navigation-and-core-components)
   - [M00-T09 proposal: opening a mode and recording an activity](#521-opening-a-mode-and-recording-an-activity)
 - [6. Forms and data entry](#6-forms-and-data-entry)
+  - M00-T09 studies: [sign-in and first use](#631-sign-in-and-first-use), [profile and settings](#632-profile-and-settings)
 - [7. Progress and contribution views](#7-progress-and-contribution-views)
   - [M00-T09 study: reading the activity calendar](#711-reading-the-activity-calendar)
   - M00-T09 studies: [Today and Intake](#721-today-and-intake-study), [Focus tasks and timer](#722-focus-tasks-and-timer), [Read bookshelf and page updates](#723-read-bookshelf-and-page-updates), [Money](#724-money-records-and-plans)
@@ -565,6 +566,42 @@ Use **Hugeicons Free — Stroke Rounded only**, selected in Decision 0004 across
 | Notification / device permission settings | Category toggles, contextual permission explanation, denied/permanently-denied/open-system-settings states; no permission wall |
 | Account / security / data | Session/account controls supported by backend, sign-out confirmation when needed, export job status, deletion consequences/reauthentication |
 | Privacy / blocking | Public/private account setting, DM permission choices, blocked-account list and explicit unblock confirmation where needed |
+
+#### 6.3.1 Sign-in and first use
+
+**Mobile proposal for M00-T09.** Test the shortest path to a useful private Today screen. Follow the [account requirements](../PRD.md#9-account-onboarding-and-settings) and [email verification direction](decisions/0015-auth-methods-and-local-protocol-spike.md#accepted-directions) with the [current provider decision](decisions/0016-framework-auth-and-r2-storage.md). These screens do not establish [M02](../milestones/02-identity-and-data-foundation.md#ordered-tasks) authentication or storage readiness.
+
+**Entry.** While restoring a session, show `Checking your account…` without cached names or records. Open Today only for the matching authorized account with completed setup. If restoration fails, offer retry or sign-in without deleting local work. For a signed-out user, put `Sign in` and `Create account` on the first screen. Use visible email and password labels, password-manager support and a labeled reveal control. Do not lead with a feature carousel, guest access or unimplemented providers.
+
+| Situation | Proposed next step |
+|---|---|
+| New or unverified account | Explain why email verification is required before personal setup. Offer `Resend verification email` and a way back to correct the address. Opening a link alone never unlocks the dashboard. |
+| Sign-in fails | Distinguish a connection problem from invalid credentials without revealing whether the email exists. Keep `Forgot password?` beside the password field. |
+| Recovery | After a successful request, say `If this email belongs to an account, check your inbox for a reset link.` An expired or used link offers a fresh request. After a confirmed reset, return to sign-in. |
+| Interrupted setup | On the next authenticated visit, resume the same account’s incomplete setup. Keep valid non-secret choices on Back or validation failure. Never put credentials or recovery links in a profile draft. |
+
+**After verification.** Group decisions by what they affect. Keep one bounded form on tablets and let actions scroll above the keyboard on short screens.
+
+1. **Identity and visibility.** Ask for a unique username and display name. Offer Private by default and explain Public before confirmation. In the personal pilot, state that social discovery is not live. Explain which profile fields will be discoverable even on private accounts before enabling discovery. Neither choice publishes a record.
+2. **What appears on Today.** Let the user choose Focus, Read, Intake or Money independently. Suggest an editable timezone and units. Show the base currency choice only when Money is enabled. Explain that monetary records lock the currency. Leave goals, photo, bio and reminders for later.
+3. **First action.** Open Today after setup succeeds. With only Read selected and no books, offer `Add book`. With Intake selected and no preset, offer `Log water`. Do not ask for notification permissions until the user enables a feature that needs them.
+
+#### 6.3.2 Profile and settings
+
+**Mobile proposal for M00-T09.** Keep `You` useful before [social profiles](../PRD.md#17-profiles-following-and-visibility) launch. In V1-A, lead with the owner’s display name, username and `Edit profile`, followed by grouped settings rows. Leave out follower counters and the empty social grid. In V1-B, distinguish the owner’s controls from the profile another person sees. Visitors see only discoverable fields and posts they can currently open. Never reuse the private Today summary as a public profile.
+
+| Settings group | What the owner can do |
+|---|---|
+| Modes and preferences | Change Today visibility without deleting history. Adjust water units and presets, timezone and number formats. Show the current value beside each setting so changes are easy to check. |
+| Appearance and reminders | Choose System, Light or Dark. Manage optional reminders independently. If device permission is denied, explain how to change it without blocking tracking. |
+| Privacy and contact | Explain visibility changes before saving. Going private keeps current followers but restricts public posts. Going public never widens earlier followers-only posts. Add blocked accounts and social notification controls with V1-B, then message permissions with V1-C. |
+| Account and data | Separate `Sign out`, `Export my data` and `Delete account`. Put deletion on its own confirmation screen away from routine settings. |
+
+**Leaving an account.** When changes are waiting to sync, offer `Review pending changes` and `Cancel` before sign-out. Explain what will remain on the device under the approved retention policy. Never silently discard records. Follow the [account-switch rules](../MOBILE_TECH_SPEC.md#123-startup-and-logout) before showing another account, including after an interrupted sign-out.
+
+**Data requests.** Distinguish an authenticated [personal export](../PRD.md#23-data-control-and-privacy-lifecycle) from exporting a poster. Show preparing, ready, failed and expired states without promising a delivery time. Before deletion, explain what will be removed, retained or delayed, require reauthentication and explicit confirmation, and distinguish a submitted request from completed deletion. Retention periods and treatment of delivered messages require policy approval before release.
+
+**Walkthrough.** Use synthetic accounts and simulated email states. Start with an expired verification link, recover with a new link, choose Read only and reach `Add book` without a permission prompt. Enable Money later and check when currency becomes required. Attempt sign-out with a pending entry, cancel, then resolve it and switch accounts. Check that no previous name, draft or balance appears. Repeat with keyboard navigation and 200% text in both themes. Test public visibility changes separately from the V1-A path.
 
 ## 7. Progress and contribution views
 
