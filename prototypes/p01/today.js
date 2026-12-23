@@ -15,6 +15,7 @@ let shots = 0;
 let remaining = 25 * 60;
 let deadline = null;
 let completed = 0;
+let sessions = 0;
 let started = false;
 let ended = false;
 
@@ -84,6 +85,7 @@ function navigate(id) {
     if (current) button.setAttribute('aria-current', 'page');
     else button.removeAttribute('aria-current');
   }
+  if (id === 'progress') doc.dispatchEvent(new globalThis.Event('progresschange'));
   $('main').focus({ preventScroll: true });
   globalThis.scrollTo(0, 0);
 }
@@ -124,9 +126,7 @@ function renderWeek() {
 }
 
 function render(message = '') {
-  const data = summary();
-  $('#totals').replaceChildren();
-  for (const mode of modes) $('#totals').append(element('dt', mode), element('dd', data[mode]));
+  if (!$('#progress').hidden) doc.dispatchEvent(new globalThis.Event('progresschange'));
   for (const section of doc.querySelectorAll('[data-mode]')) section.hidden = !visible.has(section.dataset.mode);
   $('#modes').textContent = visible.size ? 'Modes' : 'Choose modes';
   $('#total').textContent = `${water.reduce((a, b) => a + b, 0)} mL`;
@@ -155,6 +155,7 @@ function timer() {
       deadline = null;
       ended = true;
       completed += 1500;
+      sessions++;
       render();
       return;
     }
@@ -185,7 +186,10 @@ $('#toggle').onclick = () => {
 $('#finish').onclick = () => {
   const stop = save => {
     timer();
-    if (!ended && save) completed += 1500 - remaining;
+    if (!ended && save && remaining < 1500) {
+      completed += 1500 - remaining;
+      sessions++;
+    }
     deadline = null;
     ended = true;
     dialog.close();
