@@ -77,9 +77,25 @@ main:focus { outline: none; }
 .columns,.stack,#content { display: grid; gap: 24px; align-content: start; }
 .stack > section:not([hidden]) ~ section { border-top: 1px solid var(--rule); padding-top: 16px; }
 .timer { padding: 20px; background: var(--panel); border-radius: 24px; border: 1px solid var(--rule); }
-.clock { display: flex; margin-top: 12px; font-size: min(4rem, 14vw); font-weight: 600; line-height: 1.1; }
+.clock { display: flex; margin-top: 12px; font-size: min(4rem, 23cqi); font-weight: 600; line-height: 1.1; }
 .clock span { flex: 0 0 .68em; text-align: center; }
-.clock span:nth-child(3) { flex-basis: .28em; }
+.clock span:nth-last-child(3) { flex-basis: .28em; }
+#timer { container-type: inline-size; }
+#session-list summary { padding: 12px 0; min-height: 48px; cursor: pointer; font-weight: 500; }
+#session-list summary:focus-visible { outline-offset: 0; }
+#attached:empty { display: none; }
+#attached { margin-top: 8px; font-size: 1rem; color: var(--ink); }
+#workspace .timer { display: block; }
+#workspace .timer .actions { margin-top: 16px; }
+#workspace .timer h2 { display: none; }
+#workspace .timer #phase { font-size: 1rem; }
+#workspace .timer .clock { margin: 0 0 8px; }
+#task-list > div, #history > div { border-top: 1px solid var(--rule); margin-top: 16px; padding-top: 12px; }
+#task-list .plain, #history .plain { padding-inline: 8px; }
+#task-list small { margin-left: 38px; }
+#task-list p, #focus-summary { margin-top: 12px; }
+#content label:has(input[type=checkbox]) { display: flex; align-items: center; }
+#content input[type=date] { width: 100%; }
 .actions, h3 + p + .row, #you h2 { margin-top: 16px; }
 #timer:has(#finish[hidden]) { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; justify-content: space-between; }
 #timer:has(#finish[hidden]) .clock { display: none; }
@@ -90,7 +106,7 @@ label:has(input[type=checkbox]) { display: flex; align-items: center; gap: 12px;
 input[type=checkbox] { appearance: none; min-height: 0; width: 22px; height: 22px; border-radius: 6px; padding: 0; margin: 0; flex: none; }
 input:checked { background: var(--solid); border-color: var(--solid); }
 input:checked::after { content: ''; display: block; width: 5px; height: 11px; transform: translate(7px,2px) rotate(45deg); border: solid var(--on-solid); border-width: 0 2px 2px 0; }
-#tasks label:has(:checked) { color: var(--quiet); text-decoration: line-through; }
+#tasks label:has(:checked), #task-list label:has(:checked) { color: var(--quiet); text-decoration: line-through; }
 #totals { margin-top: 24px; max-width: 640px; }
 dt { font-weight: 600; }
 dd { margin: 0 0 16px; border-bottom: 1px solid var(--rule); padding-bottom: 12px; }

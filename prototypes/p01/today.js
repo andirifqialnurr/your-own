@@ -6,18 +6,17 @@ const dialog = $('dialog');
 const modes = ['Focus', 'Read', 'Intake', 'Money'];
 const visible = new Set(modes);
 const water = [250, 200, 250];
-const tasks = ['Review chapter notes', 'Return library books'];
+const tasks = [
+  { title: 'Review chapter notes', label: 'Study', due: '2026-10-13', today: true },
+  { title: 'Return library books', label: 'Personal', due: '2026-10-11', today: true },
+];
 const done = new Set();
 const expenses = [];
 let page = 40;
 let cups = 0;
 let shots = 0;
-let remaining = 25 * 60;
-let deadline = null;
 let completed = 0;
 let sessions = 0;
-let started = false;
-let ended = false;
 
 function element(tag, text) {
   const el = doc.createElement(tag);
@@ -79,10 +78,13 @@ function checkbox(text, checked, change) {
 
 function navigate(id) {
   dialog.close();
+  const focusPage = id === 'focus-page';
+  $('#focus-page').hidden = !focusPage;
+  (focusPage ? $('#workspace') : $('#today .stack')).prepend($('#timer'));
   for (const button of doc.querySelectorAll('[data-page]')) {
     const current = button.dataset.page === id;
     $('#' + button.dataset.page).hidden = !current;
-    if (current) button.setAttribute('aria-current', 'page');
+    if (current || (focusPage && button.dataset.page === 'today')) button.setAttribute('aria-current', 'page');
     else button.removeAttribute('aria-current');
   }
   if (id === 'progress') doc.dispatchEvent(new globalThis.Event('progresschange'));
@@ -137,67 +139,8 @@ function render(message = '') {
   $('#expense-count').textContent = expenses.length ? `Expenses: ${expenses.length}` : '';
   renderWeek();
   $('#notice').textContent = message;
-  timer();
+  doc.dispatchEvent(new globalThis.Event('focuschange'));
 }
-
-function taskRow(title, index) {
-  $('#tasks').append(checkbox(title, false, checked => {
-    if (checked) done.add(index);
-    else done.delete(index);
-    render();
-  }));
-}
-
-function timer() {
-  if (deadline !== null) {
-    remaining = Math.max(0, Math.ceil((deadline - globalThis.performance.now()) / 1000));
-    if (!remaining) {
-      deadline = null;
-      ended = true;
-      completed += 1500;
-      sessions++;
-      render();
-      return;
-    }
-  }
-  const time = [Math.floor(remaining / 60), remaining % 60].map(n => String(n).padStart(2, '0')).join(':');
-  if ($('#clock').textContent !== time) $('#clock').replaceChildren(...Array.from(time, digit => element('span', digit)));
-  $('#clock').setAttribute('aria-label', `${Math.floor(remaining / 60)} minutes ${remaining % 60} seconds`);
-  const phase = ended ? 'Session ended' : deadline !== null ? 'Time remaining' : started ? 'Paused' : 'Pomodoro · 25 minutes';
-  if ($('#phase').textContent !== phase) $('#phase').textContent = phase;
-  const label = deadline !== null ? 'Pause' : ended || !started ? 'Start focus' : 'Resume';
-  if ($('#toggle').textContent !== label) $('#toggle').textContent = label;
-  $('#finish').hidden = ended || !started;
-  $('#timer').hidden = !visible.has('Focus') && $('#finish').hidden;
-}
-
-$('#toggle').onclick = () => {
-  if (deadline !== null) {
-    timer();
-    deadline = null;
-  } else {
-    if (ended) remaining = 1500;
-    started = true;
-    ended = false;
-    deadline = globalThis.performance.now() + remaining * 1000;
-  }
-  timer();
-};
-$('#finish').onclick = () => {
-  const stop = save => {
-    timer();
-    if (!ended && save && remaining < 1500) {
-      completed += 1500 - remaining;
-      sessions++;
-    }
-    deadline = null;
-    ended = true;
-    dialog.close();
-    render();
-  };
-  show('End this session?', action('Save elapsed time', () => stop(true)), action('Discard session', () => stop(false)));
-};
-globalThis.setInterval(() => { if (deadline !== null) timer(); }, 1000);
 
 function addWater(amount) {
   water.push(amount);
@@ -218,10 +161,6 @@ $('#coffee').onclick = () => {
   };
   show('Log coffee', action('Log 1 cup', () => log('cup')), action('Log 1 espresso shot', () => log('shot')));
 };
-$('#add').onclick = () => edit('Add task', 'Sample task title', '', title => {
-  taskRow(title, tasks.push(title) - 1);
-  return 'Added to today’s tasks.';
-});
 $('#update').onclick = () => edit('The Wind in the Willows', 'Current page', page, value => {
   page = value;
   return `Updated to page ${page}.`;
@@ -234,7 +173,7 @@ $('#expense').onclick = () => edit('Sample expense only', 'Sample amount (IDR, w
 function overview(mode) {
   const items = [element('p', summary()[mode])];
   if (mode === 'Intake') items.push(element('p', `Water entries (mL): ${water.join(', ')}`));
-  if (mode === 'Focus') tasks.forEach((text, i) => items.push(element('p', `${done.has(i) ? 'Done' : 'Open'}: ${text}`)));
+  if (mode === 'Focus') return navigate('focus-page');
   if (mode === 'Money' && expenses.length) {
     const details = element('p', '');
     details.hidden = true;
@@ -274,5 +213,4 @@ for (const key of ['theme', 'palette']) {
   select.onchange = apply;
   apply();
 }
-tasks.forEach(taskRow);
 render();

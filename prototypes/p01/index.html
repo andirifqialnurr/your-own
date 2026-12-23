@@ -5,15 +5,16 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="color-scheme" content="light dark">
   <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; script-src 'self'; font-src 'self'; img-src 'self'; form-action 'none'; base-uri 'none'">
-  <title>Today and Progress · Your Own · P01 + P02 preview</title>
+  <title>Your Own · Today, Progress and Focus preview</title>
   <link rel="stylesheet" href="style.css">
   <link rel="stylesheet" href="calendar.css">
   <script src="today.js" defer></script>
   <script src="calendar.js" defer></script>
+  <script src="focus.js" defer></script>
 </head>
 <body>
   <header class="lab">
-    <div class="brand"><strong>Your Own</strong><small>P01 + P02 · Sample data resets on reload</small></div>
+    <div class="brand"><strong>Your Own</strong><small>P01–03 · Sample data resets on reload</small></div>
     <div class="options">
       <label>Palette<select id="palette"><option value="zinc">A · Zinc</option><option value="warm" selected>B · Warm</option></select></label>
       <label>Theme<select id="theme"><option value="system">System</option><option value="light">Light</option><option value="dark">Dark</option></select></label>
@@ -37,7 +38,8 @@
               <h2><i class="focus"></i>Focus</h2>
               <div class="clock" id="clock" role="timer" aria-live="off"></div>
               <p id="phase" role="status"></p>
-              <div class="actions"><button id="toggle" class="primary">Resume</button><button id="finish">Finish early</button></div>
+              <p id="attached"></p>
+              <div class="actions"><button id="toggle" class="primary">Start focus</button><button id="finish" hidden>Finish early</button><button id="rest" hidden></button></div>
             </section>
             <section data-mode="Intake">
               <div class="row"><h2>Water</h2><strong id="total"></strong></div>
@@ -51,6 +53,7 @@
             <section data-mode="Focus">
               <div class="row"><h2>Tasks</h2><button class="plain" id="add">Add task</button></div>
               <div id="tasks"></div>
+              <button class="plain" id="open-focus">All tasks and sessions</button>
             </section>
             <section data-mode="Read">
               <h2>Reading</h2>
@@ -62,6 +65,31 @@
           </div>
         </div>
         <p class="sr-only" id="notice" role="status"></p>
+      </section>
+      <section id="focus-page" hidden>
+        <div class="row heading">
+          <div><p class="date">Monday, 12 October</p><h1>Focus</h1></div>
+          <button id="back-today">Back to Today</button>
+        </div>
+        <div class="columns">
+          <div class="stack" id="workspace">
+            <section>
+              <h2>Today’s sessions</h2>
+              <p id="focus-summary"></p>
+              <details id="session-list" hidden>
+                <summary>Session history</summary>
+                <div id="history"></div>
+              </details>
+            </section>
+          </div>
+          <div class="stack">
+            <section>
+              <div class="row"><h2>Tasks</h2><button class="plain" id="new-task">Add task</button></div>
+              <label>Show <select id="task-filter"><option>Today</option><option>Upcoming</option><option>Overdue</option><option>Completed</option><option>All tasks</option></select></label>
+              <div id="task-list"></div>
+            </section>
+          </div>
+        </div>
       </section>
       <section id="progress" hidden>
         <p class="date">Today · 12 October 2026</p>
