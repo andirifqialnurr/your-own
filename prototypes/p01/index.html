@@ -5,16 +5,18 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="color-scheme" content="light dark">
   <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; script-src 'self'; font-src 'self'; img-src 'self'; form-action 'none'; base-uri 'none'">
-  <title>Your Own · Today, Progress and Focus preview</title>
+  <title>Your Own · Personal journal preview</title>
   <link rel="stylesheet" href="style.css">
   <link rel="stylesheet" href="calendar.css">
   <script src="today.js" defer></script>
   <script src="calendar.js" defer></script>
   <script src="focus.js" defer></script>
+  <script src="read.js" defer></script>
+  <link rel="stylesheet" href="read.css">
 </head>
 <body>
   <header class="lab">
-    <div class="brand"><strong>Your Own</strong><small>P01–03 · Sample data resets on reload</small></div>
+    <div class="brand"><strong>Your Own</strong><small>P01–04 · Sample data resets on reload</small></div>
     <div class="options">
       <label>Palette<select id="palette"><option value="zinc">A · Zinc</option><option value="warm" selected>B · Warm</option></select></label>
       <label>Theme<select id="theme"><option value="system">System</option><option value="light">Light</option><option value="dark">Dark</option></select></label>
@@ -56,15 +58,34 @@
               <button class="plain" id="open-focus">All tasks and sessions</button>
             </section>
             <section data-mode="Read">
-              <h2>Reading</h2>
-              <h3>The Wind in the Willows</h3>
-              <p>Kenneth Grahame</p>
-              <div class="row"><span id="position"></span><button id="update">Update page</button></div>
+              <div class="row"><h2>Reading</h2><button class="plain" id="open-read">Bookshelf</button></div>
+              <div id="reading-now"></div>
             </section>
             <section id="week"><h2>Last seven days</h2><p>6–12 October · Activity recorded</p><div id="marks"></div><button class="plain" id="open-week">View week</button></section>
           </div>
         </div>
         <p class="sr-only" id="notice" role="status"></p>
+      </section>
+      <section id="read-page" hidden>
+        <div class="row heading">
+          <div><p class="date">Monday, 12 October</p><h1>Bookshelf</h1></div>
+          <button id="read-back">Back to Today</button>
+        </div>
+        <div class="library">
+          <div>
+            <div class="row">
+              <label>Shelf <select id="shelf"><option>Reading</option><option>Want to Read</option><option>Finished</option></select></label>
+              <button id="add-book" class="primary">Add book</button>
+            </div>
+            <div id="books"></div>
+          </div>
+          <article id="book" tabindex="-1" aria-labelledby="book-title"></article>
+          <section id="reading-totals">
+            <div class="row"><h2>Reading goals</h2><button id="goals" class="plain">Edit goals</button></div>
+            <dl id="reading-stats"></dl>
+          </section>
+        </div>
+        <p id="read-notice" role="status"></p>
       </section>
       <section id="focus-page" hidden>
         <div class="row heading">

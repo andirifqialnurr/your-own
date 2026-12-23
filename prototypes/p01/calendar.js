@@ -1,4 +1,4 @@
-/* global $, doc, modes, element, action, navigate, sampleWeek, done, completed, sessions, page, water, cups, shots, expenses */
+/* global $, doc, modes, element, action, navigate, sampleWeek, done, completed, sessions, readingDays, water, cups, shots, expenses */
 'use strict';
 
 const period = $('#period');
@@ -18,20 +18,22 @@ let selected = today;
 let savedYearScroll = null;
 
 function records(day) {
+  const activity = readingDays.get(date(day).toISOString().slice(0, 10));
+  const reading = activity && `Pages advanced: ${activity.pages} · Books finished: ${activity.finished}`;
   if (day === today) return {
     Focus: (completed || done.size) && `${Math.floor(completed / 60)} min ${completed % 60} s · Sessions: ${sessions} · Tasks done: ${done.size}`,
-    Read: page > 40 && `Pages advanced: ${page - 40} · Books finished: 0`,
+    Read: reading,
     Intake: `${water.reduce((a, b) => a + b, 0)} mL · Cups: ${cups} · Shots: ${shots}`,
     Money: expenses.length && `Expenses: ${expenses.length} · Amounts hidden`,
   };
   const examples = {
     Focus: '25 min · Sessions: 1 · Tasks done: 0',
-    Read: 'Pages advanced: 8 · Books finished: 0',
     Intake: '750 mL · Cups: 1 · Shots: 0',
     Money: 'Expense · Amount hidden',
   };
   const pattern = [0, 3, 12, 5, 7, 15, 4, 6, 9, 2, 14, 0, 13, 1, 8, 11, 7];
   return Object.fromEntries(modes.map((name, index) => {
+    if (name === 'Read') return [name, reading];
     const active = day >= today - 6 ? sampleWeek[name][day - today + 6] : pattern[day % pattern.length] & (1 << index);
     return [name, active && examples[name]];
   }));

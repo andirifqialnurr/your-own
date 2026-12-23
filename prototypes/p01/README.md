@@ -1,4 +1,4 @@
-# P01–03: Today, Progress and Focus
+# P01–04: Today, Progress, Focus and Read
 
 Open [index.html](index.html) from the checkout in a recent Chromium browser. No server or installation is needed. Use sample values only. Reload to discard changes. The timer is a foreground interaction study, not a background alarm.
 
@@ -31,6 +31,17 @@ Open Modes > Focus or All tasks and sessions. Today and Focus share one timer. U
 3. Change a task’s due date independently of Show on Today. Check Upcoming and Overdue against October 12, 2026. Completing a task never ends its timer. Deleting a task removes its association, not the session. Expand Session history to change a label, task or private note, or delete a session.
 
 Local Chromium checks used a temporary clock offset for countdown, break and stopwatch transitions, and a real-time pause check. The 48 P01 display combinations were repeated for active Focus and the task editor. Session metadata, deletion, filters and narrow setup were checked separately. This [interaction study](../../docs/cookbook/design-system.md#722-focus-tasks-and-timer) stays on one simulated day. It does not test restart recovery, midnight splitting, alerts, device conflicts, persistence or native accessibility.
+
+## P04: Bookshelf and reading history
+
+Open Modes > Read or Today > Bookshelf. Each Reading title also has its own Update page action on Today. The book titles and authors identify real works; the positions, dates and edition lengths are synthetic. No catalog or cover service is involved.
+
+1. Update The Wind in the Willows from 40 to 58. Progress on October 12 should show 18 pages advanced. In Bookshelf, edit the October 12 entry to 55. Expect 15 pages, not 33. The other book stays at 32. A book with no total has no percentage and can still be marked finished.
+2. For The Adventures of Sherlock Holmes, try 321, then 320. The first value is outside the sample edition. The second saves the position but leaves completion to you. Choose Keep reading to leave the book on Today.
+3. Add a book with a private note. Check that Today and Progress omit the note. Add a dated position between two entries and check both days. The preview keeps positions in nondecreasing order, using entry order for same-day ties. Edit the original entry to correct a mistake. Removing a book removes its contributions.
+4. Leave either goal blank to disable it. The seven-day reading summary uses October 6–12, matching the Today strip. Dates in this preview are limited to January 1 through October 12, 2026. A finish without a specified date uses the sample day.
+
+Local Chromium checks covered the correction, known maximum, explicit completion, backdated entries, deletion, note visibility, goal display and preserving an open page draft across the 48 P01 display combinations. The [Read study](../../docs/cookbook/design-system.md#723-read-bookshelf-and-page-updates) does not validate persistence, multi-device conflicts, screen readers or native layouts.
 
 ## Assets
 
