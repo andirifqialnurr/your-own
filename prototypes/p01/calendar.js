@@ -1,4 +1,4 @@
-/* global $, doc, modes, element, action, navigate, sampleWeek, done, completed, sessions, readingDays, water, cups, shots, expenses */
+/* global $, doc, modes, element, action, navigate, sampleWeek, done, completed, sessions, readingDays, intakeDays, expenses */
 'use strict';
 
 const period = $('#period');
@@ -18,22 +18,24 @@ let selected = today;
 let savedYearScroll = null;
 
 function records(day) {
-  const activity = readingDays.get(date(day).toISOString().slice(0, 10));
+  const key = date(day).toISOString().slice(0, 10);
+  const activity = readingDays.get(key);
+  const drinks = intakeDays.get(key);
   const reading = activity && `Pages advanced: ${activity.pages} · Books finished: ${activity.finished}`;
   if (day === today) return {
     Focus: (completed || done.size) && `${Math.floor(completed / 60)} min ${completed % 60} s · Sessions: ${sessions} · Tasks done: ${done.size}`,
     Read: reading,
-    Intake: `${water.reduce((a, b) => a + b, 0)} mL · Cups: ${cups} · Shots: ${shots}`,
+    Intake: drinks,
     Money: expenses.length && `Expenses: ${expenses.length} · Amounts hidden`,
   };
   const examples = {
     Focus: '25 min · Sessions: 1 · Tasks done: 0',
-    Intake: '750 mL · Cups: 1 · Shots: 0',
     Money: 'Expense · Amount hidden',
   };
   const pattern = [0, 3, 12, 5, 7, 15, 4, 6, 9, 2, 14, 0, 13, 1, 8, 11, 7];
   return Object.fromEntries(modes.map((name, index) => {
     if (name === 'Read') return [name, reading];
+    if (name === 'Intake') return [name, drinks];
     const active = day >= today - 6 ? sampleWeek[name][day - today + 6] : pattern[day % pattern.length] & (1 << index);
     return [name, active && examples[name]];
   }));
@@ -88,7 +90,6 @@ function select(day) {
   if (!names.length) details.append(element('dt', filter.selectedIndex ? `No ${filter.value} entries` : 'No entries'));
   for (const name of names) {
     const row = element('dd', values[name]);
-    if (day === today - 1 && name === 'Intake') row.append(element('small', 'Waiting to sync · Sample'));
     details.append(element('dt', name), row);
   }
   for (const button of doc.querySelectorAll('#progress [data-day]')) {

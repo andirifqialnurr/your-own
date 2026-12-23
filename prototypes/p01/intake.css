@@ -1,0 +1,28 @@
+#intake-page { max-width: 960px; }
+.intake-tools { margin-bottom: 24px; border-block: 1px solid var(--rule); padding-block: 12px; }
+.intake-tools label, #simulation label { display: flex; align-items: center; flex-wrap: wrap; gap: 8px; }
+#water-volume { display: block; font-size: 2.5rem; line-height: 1.25; letter-spacing: -.035em; margin: 8px 0; }
+#today-target progress, #water-target progress { display: block; width: 100%; height: 12px; accent-color: var(--solid); margin: 8px 0 4px; }
+#coffee-summary { color: var(--ink); font-size: 1rem; margin-top: 8px; }
+#latest > span, .drink-row > div { flex: 1 1 9rem; }
+.drink-row { border-bottom: 1px solid var(--rule); padding-block: 12px; }
+.drink-row:last-child { border: 0; }
+#intake-notice:not(:empty), #drinks > p, #drink-summary, #simulation p { margin-top: 8px; }
+#drink-week { margin: 20px 0 12px; }
+#drink-week button {
+  width: 100%; display: flex; flex-wrap: wrap; align-items: baseline; text-align: start;
+  justify-content: space-between; border: 0; border-top: 1px solid var(--rule);
+  border-radius: 0; padding: 12px 8px;
+}
+#drink-week button span { text-align: end; flex: 1 1 10rem; }
+#drink-week button[aria-pressed=true] { background: var(--panel); box-shadow: inset 3px 0 var(--ink); }
+#simulation summary { cursor: pointer; padding-block: 12px; min-height: 48px; }
+#simulation { border-top: 1px solid var(--rule); }
+#simulation label { font-size: .875rem; }
+#reminder-times { margin-top: 8px; color: var(--ink); font-size: 1rem; }
+@media (max-width: 36rem) {
+  .intake-tools { justify-content: start; gap: 12px 20px; margin-bottom: 12px; }
+  .intake-tools label { display: grid; font-size: .875rem; gap: 4px; }
+  .intake-tools input, .intake-tools select { font-size: 1rem; }
+  #water-volume { font-size: 2rem; }
+}

@@ -13,10 +13,12 @@
   <script src="focus.js" defer></script>
   <script src="read.js" defer></script>
   <link rel="stylesheet" href="read.css">
+  <link rel="stylesheet" href="intake.css">
+  <script src="intake.js" defer></script>
 </head>
 <body>
   <header class="lab">
-    <div class="brand"><strong>Your Own</strong><small>P01–04 · Sample data resets on reload</small></div>
+    <div class="brand"><strong>Your Own</strong><small>P01–05 · Sample data resets on reload</small></div>
     <div class="options">
       <label>Palette<select id="palette"><option value="zinc">A · Zinc</option><option value="warm" selected>B · Warm</option></select></label>
       <label>Theme<select id="theme"><option value="system">System</option><option value="light">Light</option><option value="dark">Dark</option></select></label>
@@ -45,9 +47,11 @@
             </section>
             <section data-mode="Intake">
               <div class="row"><h2>Water</h2><strong id="total"></strong></div>
-              <div class="actions"><button id="water"><i class="intake"></i>Log 250 mL</button><button id="custom" class="plain">Other amount</button></div>
+              <div id="today-target"></div>
+              <div class="actions"><button id="water"><i class="intake"></i><span>Log 250 mL</span></button><button id="custom" class="plain">Other amount</button></div>
               <div class="row" id="latest"><span id="last"></span><button id="edit" class="plain">Edit</button></div>
-              <div class="row"><button id="coffee" class="plain">Log coffee</button><small id="coffee-count"></small></div>
+              <small id="coffee-count"></small>
+              <div class="row"><button id="coffee" class="plain">Log coffee</button><button id="open-intake" class="plain">Intake history</button></div>
             </section>
             <section data-mode="Money" class="row"><div><h2>Money</h2><small id="expense-count"></small></div><button id="expense">Add expense</button></section>
           </div>
@@ -65,6 +69,56 @@
           </div>
         </div>
         <p class="sr-only" id="notice" role="status"></p>
+      </section>
+      <section id="intake-page" hidden>
+        <div class="row heading">
+          <div><p class="date" id="intake-date"></p><h1>Intake</h1></div>
+          <button id="intake-back">Back to Today</button>
+        </div>
+        <div class="row intake-tools">
+          <label>Date <input id="drink-day" type="date" min="2026-01-01" max="2026-10-12" value="2026-10-12"></label>
+          <label>Water unit <select id="volume-unit"><option>mL</option><option>US fl oz</option></select></label>
+        </div>
+        <div class="columns">
+          <div class="stack">
+            <section>
+              <div class="row"><h2>Water</h2><button class="plain" id="water-settings">Preset and target</button></div>
+              <strong id="water-volume"></strong>
+              <div id="water-target"></div>
+              <div class="actions"><button class="primary" id="quick-water">Log water</button><button id="more-water">Other amount</button></div>
+            </section>
+            <section>
+              <div class="row"><h2>Coffee</h2><button id="add-coffee">Log coffee</button></div>
+              <p id="coffee-summary"></p>
+            </section>
+            <section>
+              <h2>Entries</h2>
+              <p id="intake-notice" role="status"></p>
+              <div id="drinks"></div>
+            </section>
+          </div>
+          <div class="stack">
+            <section>
+              <h2 id="drink-period"></h2>
+              <p id="drink-summary"></p>
+              <div id="drink-week"></div>
+              <p id="target-days"></p>
+            </section>
+            <section id="reminders">
+              <div class="row"><h2>Water reminders</h2><button class="plain" id="schedule">Set hours</button></div>
+              <p>Schedule preview only. No notifications will be sent.</p>
+              <p id="reminder-times" role="status"></p>
+              <div class="actions" id="schedule-actions" hidden>
+                <button id="pause-schedule">Pause</button><button id="clear-schedule" class="plain">Turn off</button>
+              </div>
+            </section>
+            <details id="simulation">
+              <summary>Test a sample save</summary>
+              <label>Next entry or edit<select id="save-result"><option>Save in preview</option><option>Fail once</option><option>Waiting to sync</option><option>No sync reply</option></select></label>
+              <p>These results are simulated. Nothing is sent or saved outside this tab.</p>
+            </details>
+          </div>
+        </div>
       </section>
       <section id="read-page" hidden>
         <div class="row heading">

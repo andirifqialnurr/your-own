@@ -5,7 +5,7 @@ const $ = selector => doc.querySelector(selector);
 const dialog = $('dialog');
 const modes = ['Focus', 'Read', 'Intake', 'Money'];
 const visible = new Set(modes);
-const water = [250, 200, 250];
+const intakeDays = new Map();
 const tasks = [
   { title: 'Review chapter notes', label: 'Study', due: '2026-10-13', today: true },
   { title: 'Return library books', label: 'Personal', due: '2026-10-11', today: true },
@@ -14,8 +14,6 @@ const done = new Set();
 const expenses = [];
 const readingDays = new Map();
 const sampleToday = '2026-10-12';
-let cups = 0;
-let shots = 0;
 let completed = 0;
 let sessions = 0;
 
@@ -80,13 +78,11 @@ function checkbox(text, checked, change) {
 function navigate(id) {
   dialog.close();
   const focusPage = id === 'focus-page';
-  $('#focus-page').hidden = !focusPage;
-  $('#read-page').hidden = id !== 'read-page';
+  for (const view of doc.querySelectorAll('main > section')) view.hidden = view.id !== id;
   (focusPage ? $('#workspace') : $('#today .stack')).prepend($('#timer'));
   for (const button of doc.querySelectorAll('[data-page]')) {
     const current = button.dataset.page === id;
-    $('#' + button.dataset.page).hidden = !current;
-    if (current || ((focusPage || id === 'read-page') && button.dataset.page === 'today')) button.setAttribute('aria-current', 'page');
+    if (current || (id.endsWith('-page') && button.dataset.page === 'today')) button.setAttribute('aria-current', 'page');
     else button.removeAttribute('aria-current');
   }
   if (id === 'progress') doc.dispatchEvent(new globalThis.Event('progresschange'));
@@ -94,24 +90,15 @@ function navigate(id) {
   globalThis.scrollTo(0, 0);
 }
 
-function summary() {
-  const total = water.reduce((a, b) => a + b, 0);
-  return {
-    Focus: `${done.size} of ${tasks.length} tasks done · ${Math.floor(completed / 60)} min ${completed % 60} s recorded`,
-    Intake: `${total} mL water · Cups: ${cups} · Espresso shots: ${shots}`,
-    Money: `Expenses: ${expenses.length} · Amounts hidden`,
-  };
-}
-
 const sampleWeek = {
   Focus: [true, true, false, true, false, true],
   Read: Array(6).fill(false),
-  Intake: [true, true, false, true, true, true],
+  Intake: Array(6).fill(false),
   Money: [false, false, true, false, true, false],
 };
 
 function renderWeek() {
-  const active = { Focus: done.size > 0 || completed > 0, Read: readingDays.has(sampleToday), Intake: water.length > 0, Money: expenses.length > 0 };
+  const active = { Focus: done.size > 0 || completed > 0, Read: readingDays.has(sampleToday), Intake: intakeDays.has(sampleToday), Money: expenses.length > 0 };
   const chart = $('#marks');
   chart.replaceChildren(element('span', ''));
   for (let day = 6; day <= 12; day++) chart.append(element('span', day));
@@ -132,46 +119,21 @@ function render(message = '') {
   if (!$('#progress').hidden) doc.dispatchEvent(new globalThis.Event('progresschange'));
   for (const section of doc.querySelectorAll('[data-mode]')) section.hidden = !visible.has(section.dataset.mode);
   $('#modes').textContent = visible.size ? 'Modes' : 'Choose modes';
-  $('#total').textContent = `${water.reduce((a, b) => a + b, 0)} mL`;
-  $('#latest').hidden = !water.length;
-  $('#last').textContent = `Last entry: ${water.at(-1)} mL`;
-  $('#coffee-count').textContent = cups || shots ? `Cups: ${cups} · Shots: ${shots}` : '';
   $('#expense-count').textContent = expenses.length ? `Expenses: ${expenses.length}` : '';
   renderWeek();
   $('#notice').textContent = message;
   doc.dispatchEvent(new globalThis.Event('focuschange'));
 }
 
-function addWater(amount) {
-  water.push(amount);
-  return `Added ${amount} mL to this preview.`;
-}
-$('#water').onclick = () => render(addWater(250));
-$('#custom').onclick = () => edit('Log water', 'Amount (mL)', 250, addWater);
-$('#edit').onclick = () => edit('Edit last entry', 'Amount (mL)', water.at(-1), amount => {
-  water[water.length - 1] = amount;
-  return 'Updated the last water entry.';
-});
-$('#coffee').onclick = () => {
-  const log = kind => {
-    if (kind === 'cup') cups++;
-    else shots++;
-    dialog.close();
-    render(`Coffee today · Cups: ${cups} · Espresso shots: ${shots}`);
-  };
-  show('Log coffee', action('Log 1 cup', () => log('cup')), action('Log 1 espresso shot', () => log('shot')));
-};
 $('#expense').onclick = () => edit('Sample expense only', 'Sample amount (IDR, whole rupiah)', 10000, amount => {
   expenses.push(amount);
   return `Sample expenses: ${expenses.length}. Amounts hidden.`;
 });
 
 function overview(mode) {
-  if (mode === 'Focus') return navigate('focus-page');
-  if (mode === 'Read') return navigate('read-page');
-  const items = [element('p', summary()[mode])];
-  if (mode === 'Intake') items.push(element('p', `Water entries (mL): ${water.join(', ')}`));
-  if (mode === 'Money' && expenses.length) {
+  if (mode !== 'Money') return navigate(`${mode.toLowerCase()}-page`);
+  const items = [element('p', `Expenses: ${expenses.length} · Amounts hidden`)];
+  if (expenses.length) {
     const details = element('p', '');
     details.hidden = true;
     const reveal = action('Show sample amounts', () => {

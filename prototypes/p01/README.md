@@ -1,4 +1,4 @@
-# P01–04: Today, Progress, Focus and Read
+# P01–05: Today, Progress, Focus, Read and Intake
 
 Open [index.html](index.html) from the checkout in a recent Chromium browser. No server or installation is needed. Use sample values only. Reload to discard changes. The timer is a foreground interaction study, not a background alarm.
 
@@ -42,6 +42,17 @@ Open Modes > Read or Today > Bookshelf. Each Reading title also has its own Upda
 4. Leave either goal blank to disable it. The seven-day reading summary uses October 6–12, matching the Today strip. Dates in this preview are limited to January 1 through October 12, 2026. A finish without a specified date uses the sample day.
 
 Local Chromium checks covered the correction, known maximum, explicit completion, backdated entries, deletion, note visibility, goal display and preserving an open page draft across the 48 P01 display combinations. The [Read study](../../docs/cookbook/design-system.md#723-read-bookshelf-and-page-updates) does not validate persistence, multi-device conflicts, screen readers or native layouts.
+
+## P05: Water and coffee
+
+Open Modes > Intake or Today > Intake history. The sample day starts with 700 mL. Quick actions use 14:30 on the selected sample date. Choose Edit to change the time or move an entry to another date.
+
+1. Log 250 mL and correct it to 200 mL. The total moves from 700 to 950 to 900 mL. Move that record to October 8. Expect 700 mL on October 12 and 200 mL on October 8. Delete it and check that the October 8 Intake mark disappears.
+2. Change the preset and optional target under Preset and target. Clear the preset for manual entry. Targets apply from the selected date until the next target change. The meter stops at the target while the total continues to show the recorded amount.
+3. Switch between mL and US fl oz. This sample stores whole microlitres and rounds display values to three decimals. It does not establish a production conversion contract. Coffee cups and espresso shots have separate totals. Notes appear only in the private entry list.
+4. Open Test a sample save and choose Fail once. Retry the same entry without changing the amount. Try No sync reply, then Simulate sync. Neither action should duplicate the entry. Water reminders only preview times within a single day. Pause or turn off the preview without changing records.
+
+Local Chromium checks covered correction, deletion, day changes, coffee-only activity, target dates, ten unit round trips, simulated failures and retries, a running Focus timer, reminder controls and a water draft across the 48 P01 display combinations. The [Intake study](../../docs/cookbook/design-system.md#721-today-and-intake-study) uses in-memory records. No real notifications, offline storage, remote sync, conflicting devices or native accessibility checks are included.
 
 ## Assets
 
