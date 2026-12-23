@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="en" data-palette="warm" data-theme="system">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; script-src 'self'; font-src 'self'; img-src 'self'; form-action 'none'; base-uri 'none'">
+  <title>Today · Your Own · P01 preview</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="today.js" defer></script>
+</head>
+<body>
+  <header class="lab">
+    <div class="brand"><strong>Your Own</strong><small>P01 · Sample data resets on reload</small></div>
+    <div class="options">
+      <label>Palette<select id="palette"><option value="zinc">A · Zinc</option><option value="warm" selected>B · Warm</option></select></label>
+      <label>Theme<select id="theme"><option value="system">System</option><option value="light">Light</option><option value="dark">Dark</option></select></label>
+    </div>
+  </header>
+  <div class="shell">
+    <nav aria-label="Main">
+      <button data-page="today" aria-current="page"><i class="today"></i>Today</button>
+      <button data-page="progress"><i class="progress"></i>Progress</button>
+      <button data-page="you"><i class="you"></i>You</button>
+    </nav>
+    <main tabindex="-1">
+      <section id="today">
+        <div class="row heading">
+          <div><p class="date">Monday, 12 October</p><h1>Today</h1></div>
+          <button id="modes">Modes</button>
+        </div>
+        <div class="columns">
+          <div class="stack">
+            <section class="timer" id="timer">
+              <h2><i class="focus"></i>Focus</h2>
+              <div class="clock" id="clock" role="timer" aria-live="off"></div>
+              <p id="phase" role="status"></p>
+              <div class="actions"><button id="toggle" class="primary">Resume</button><button id="finish">Finish early</button></div>
+            </section>
+            <section data-mode="Intake">
+              <div class="row"><h2>Water</h2><strong id="total"></strong></div>
+              <div class="actions"><button id="water"><i class="intake"></i>Log 250 mL</button><button id="custom" class="plain">Other amount</button></div>
+              <div class="row" id="latest"><span id="last"></span><button id="edit" class="plain">Edit</button></div>
+              <div class="row"><button id="coffee" class="plain">Log coffee</button><small id="coffee-count"></small></div>
+            </section>
+            <section data-mode="Money" class="row"><div><h2>Money</h2><small id="expense-count"></small></div><button id="expense">Add expense</button></section>
+          </div>
+          <div class="stack">
+            <section data-mode="Focus">
+              <div class="row"><h2>Tasks</h2><button class="plain" id="add">Add task</button></div>
+              <div id="tasks"></div>
+            </section>
+            <section data-mode="Read">
+              <h2>Reading</h2>
+              <h3>The Wind in the Willows</h3>
+              <p>Kenneth Grahame</p>
+              <div class="row"><span id="position"></span><button id="update">Update page</button></div>
+            </section>
+            <section id="week"><h2>Last seven days</h2><p>6–12 October · Activity recorded</p><div id="marks"></div></section>
+          </div>
+        </div>
+        <p class="sr-only" id="notice" role="status"></p>
+      </section>
+      <section id="progress" hidden><h1>Progress</h1><p>Today’s sample activity</p><dl id="totals"></dl></section>
+      <section id="you" hidden><h1>You</h1><h2>Show on Today</h2><p>Hiding a mode keeps its entries until reload. A paused or running timer stays accessible.</p><div id="choices"></div></section>
+    </main>
+  </div>
+  <dialog aria-labelledby="title">
+    <form>
+      <div class="row"><h2 id="title"></h2><button type="button" id="close" class="plain">Close</button></div>
+      <div id="content"></div>
+    </form>
+  </dialog>
+</body>
+</html>
