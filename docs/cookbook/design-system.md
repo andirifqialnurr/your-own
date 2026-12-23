@@ -22,11 +22,16 @@ Use this document together with the linked product/security requirements; older 
 - [1. Experience principles](#1-experience-principles)
 - [2. Token model and platform mapping](#2-token-model-and-platform-mapping)
 - [3. Typography, color, and visual hierarchy](#3-typography-color-and-visual-hierarchy)
+  - M00-T09 proposals: [Warm Neutral](#37-warm-neutral-with-monochrome-controls-m00-t09-proposal), [type and icons](#38-type-and-icons-for-the-comparison), [Today layout](#45-today-layout-study)
 - [4. Adaptive layout system](#4-adaptive-layout-system)
 - [5. Navigation and core components](#5-navigation-and-core-components)
+  - [M00-T09 proposal: opening a mode and recording an activity](#521-opening-a-mode-and-recording-an-activity)
 - [6. Forms and data entry](#6-forms-and-data-entry)
 - [7. Progress and contribution views](#7-progress-and-contribution-views)
+  - [M00-T09 study: reading the activity calendar](#711-reading-the-activity-calendar)
+  - M00-T09 studies: [Today and Intake](#721-today-and-intake-study), [Focus tasks and timer](#722-focus-tasks-and-timer), [Read bookshelf and page updates](#723-read-bookshelf-and-page-updates), [Money](#724-money-records-and-plans)
 - [8. Cards and social interactions](#8-cards-and-social-interactions)
+  - M00-T09 studies: [choosing what goes on a poster](#811-choosing-what-goes-on-a-poster), [a short visit to Circle](#821-a-short-visit-to-circle), [reposts and messages](#831-reposts-and-messages)
 - [9. State, feedback, and motion](#9-state-feedback-and-motion)
 - [10. Privacy and administrative interfaces](#10-privacy-and-administrative-interfaces)
 - [11. Accessibility and localization](#11-accessibility-and-localization)
@@ -272,6 +277,47 @@ Calculated with the WCAG sRGB relative-luminance formula for opaque pairs. Value
 
 These calculations do not certify complete UI components. Test real compositing, text, focus adjacency/occlusion, all states, charts, native controls, and images. Normal text targets 4.5:1; qualifying large text and essential non-text boundaries target 3:1. Do not apply the large-text exception to a 16-unit button label. Source descriptions such as “readable gray” are not contrast evidence.
 
+### 3.7 Warm Neutral with monochrome controls (M00-T09 proposal)
+
+The owner prefers minimalist productivity for daily actions and a personal editorial style for reviewing the day. Compare this direction with the current zinc baseline using the same content and screen sizes. The colors below are candidates for that comparison only. Sections 3.2–3.4 and [the Flutter token source](../../design/tokens.json) still define the current implementation. This proposal does not change the [M00-T09 prerequisites or acceptance criteria](../milestones/00-decisions-and-validation.md#ordered-tasks).
+
+**Design read:** A quiet daily journal for people who log activities quickly and return to review their week. **Energy 1 / Rhythm 2 / Motion 2.** Use a warm canvas for reading and monochrome controls for actions. Repeat a date or period heading across Today, Progress and private recaps so the same day is easy to recognize. Reserve terracotta for one editorial date or period label, never for an action, error, goal score or sync state. Use brief transitions to connect a selection to its detail and skip them with reduced motion.
+
+| Candidate role | Light | Dark | Contrast in Light / Dark |
+|---|---|---|---|
+| Canvas | `#F8F7F4` | `#151412` | Background |
+| Surface | `#FFFFFF` | `#211F1C` | Against canvas: 1.07 / 1.12 |
+| Primary text | `#242320` | `#F7F5F0` | 14.67, 15.72 / 16.90, 15.09 |
+| Secondary text | `#686660` | `#C5C0B7` | 5.36, 5.74 / 10.17, 9.08 |
+| Editorial label | `#B65332` | `#EF9B78` | 4.59, 4.92 / 8.44, 7.54 |
+| Control outline | `#79746D` | `#9C978F` | 4.33, 4.63 / 6.34, 5.67 |
+| Primary button, label on fill | `#FFFFFF` on `#18181B` | `#18181B` on `#FAFAFA` | 17.72 / 16.97 |
+
+Ratios use the method in §3.6. For each theme, paired values are on canvas, then surface. A surface alone cannot identify a control: use the outline or a contrasting button fill. Keep editorial text opaque on these two backgrounds only. Compare rendered focus, pressed, disabled, selected and error states separately before adopting any values.
+
+| Prototype | Layout decision and reason | What to check |
+|---|---|---|
+| Today on a small phone | Put an active timer first when present. Otherwise lead with quick capture for enabled modes. Use rows for the current book and tasks so four equally weighted cards never compete for space. | From Today, log a saved water amount in at most two interactions, distinguish pending sync from acceptance and find the correction action. With only Read enabled, show no empty slots for other modes. |
+| Money on a large iPad | Align amounts with tabular digits and place transaction detail beside history only when it fits. This keeps related values easy to compare. | Narrow to split view and return without revealing hidden amounts, losing the selected transaction or discarding an edit. |
+| Private weekly poster | Lead with the selected period and one chosen activity. Use DM Sans weight and spacing to group the remaining entries without copying app controls into the export. | At reduced size, identify the week and activity. For a percentage-only savings recap, verify that amounts are absent from the image, accessible text and metadata. |
+
+Use labeled synthetic examples. Compare both themes across all four window classes, including 200% text in the app. Record which action people find first and which values they can read. Keep the existing DM Sans and Hugeicons family fixed during comparison so a typeface or icon change does not obscure the effect of the palette.
+
+### 3.8 Type and icons for the comparison
+
+Use the same [DM Sans styles](../../design/tokens.json) in both versions of §3.7. Let the date anchor the page without competing with a running timer. Keep action labels steady as content changes so people can find the same command again.
+
+| Role | Existing Flutter style (size/line height, weight) | Prototype check |
+|---|---|---|
+| Day or period | `headlineSmall` (24/32, 600); `headlineMedium` (32/40, 600) when space permits | Use the date once. Allow a long localized date to wrap rather than clipping the year or repeating it in a badge. |
+| Section or current book | `titleMedium` (20/30, 600) for a group; `titleSmall` (18/26, 600) for the book | With a long title, move the page update action below it. Keep the title readable without a cover. |
+| Task, action and sync state | `bodyLarge` (16/24, 400), `labelLarge` (16/24, 500), `bodySmall` (14/20, 400) respectively | Keep the amount and unit in the action label. Put pending or failed sync beside the affected entry, not in a disappearing message. |
+| Poster lead | Compare `displayMedium` (56/72, 600) with `displayLarge` (64/72, 600) in the study | Choose by readability at reduced feed size. These app styles do not set export dimensions or template scale. |
+
+**Digit alignment is unresolved.** The [bundled DM Sans file](../../apps/mobile/assets/fonts/provenance.json) has different default advance widths for `1` and `0` (342 and 656 units per 1,000 em units). Its OpenType GSUB and GPOS feature lists contain no `tnum` tag. Requesting tabular figures alone does not establish §3.1 alignment. In a prototype, compare aligned digit slots measured at the active text scale against plain text. Check `11:00` to `10:59` for moving separators and compare signed Money amounts with the same currency precision. Preserve one readable value for assistive technology, locale separators and the full amount. Reflow the row before shrinking digits. Verify on device before choosing a treatment.
+
+Use the [existing icon adapter](../../apps/mobile/lib/shared_ui/icons/app_icon.dart) at 24 units with stroke width 2 inside a minimum 48×48 action target. Keep text on navigation and common actions. The parent control supplies the accessible name once. Reserve `intake` (droplet) for the mode or water, never as the sole distinction between water and coffee. Pair `pending` with the actual sync state. For Money, name the **next** action (show or hide amounts) without reading out a hidden balance. Omit the icon when the heading already identifies the content.
+
 ## 4. Adaptive layout system
 
 ### 4.1 Layout policy and authority
@@ -342,6 +388,20 @@ Run both Light and Dark, System changes, live resizing, portrait/landscape, touc
 | Admin | Drawer, stacked evidence/cases; intentional table scroll | Rail and compact case views | Table/detail workspace with readable confirmation context |
 | Public web | Stacked headline/CTA, authentic visuals | Optional feature pairs | Editorial composition, max 1200, not an app dashboard clone |
 
+### 4.5 Today layout study
+
+For the §3.7 comparison, keep one reading order: date, active Focus session if present, quick actions, then tasks and reading. Keep the weekly summary below daily actions. Omit hidden modes without gaps. If every mode is hidden, lead with the mode selection action instead of showing zero totals. Never reveal Money amounts because a second pane fits.
+
+| Available space | Composition to test |
+|---|---|
+| Small or short | Stack rows. Let quick actions wrap with 8 units between targets. At 320 usable width, 16-unit side gutters leave 288 units before card padding. Move the action below its label if the row cannot fit. |
+| Medium | Keep the timer and capture together. Pair tasks with current reading only if both fit §4.2 at the current text scale. |
+| Large and Largest | Keep the current activity and actions in the leading pane; use the second for tasks and reading. If there is only one useful group, bound it to reading width. Retain focus, drafts and timer state when panes collapse. |
+
+Use 4 units between a title and its metadata, 16 between entries and 24 between groups. Test one shared surface for a running timer and its controls. Leave repeated task and book rows unboxed so their titles share a common edge. Use the same composition in both palettes before varying spacing.
+
+**Open spacing decision:** [Flutter AppCard](../../apps/mobile/lib/shared_ui/surfaces/app_card.dart) uses 16/24 units of compact/expanded padding; §4.2 specifies 20/28. Compare the two with the same content, palette and window size. At 200% text, record whether the water action wraps, the correction stays reachable and the timer fits. Keep 48×48 targets in both variants. Resolve the difference before changing the component or specification.
+
 ## 5. Navigation and core components
 
 ### 5.1 Universal component contract
@@ -371,6 +431,32 @@ Do not implement unrelated variants just to satisfy a checklist. Static cards do
 | `StepIndicator` | Progress through onboarding/card creation; back preserves input | Textual current/total on small screens; no arbitrary mandatory steps |
 | `NotificationEntry`, `UnreadBadge` | Accessible unread count/description; never flashing or fake urgency | Header entry stays reachable; count has text equivalent |
 | `PublicHeader`, `PublicFooter`, `AppLink` | Product/policy/platform links; auth/app availability truthful | Public nav may collapse; app's daily navigation is not hidden behind marketing menus |
+
+#### 5.2.1 Opening a mode and recording an activity
+
+**Mobile prototype proposal for M00-T09.** Test [mode access](../PRD.md#82-mode-access) and [quick capture](../PRD.md#10-today-dashboard) separately. The [development shell](../../apps/mobile/docs/ROUTE_MAP.md) still has four branches and unavailable social screens. This study changes neither the [mobile route proposals](../MOBILE_TECH_SPEC.md#7-navigation-and-deep-links) nor the release order.
+
+For the personal pilot, test **Today, Progress, You** as the primary destinations. Today is for doing, Progress for reviewing a day or period, and You for preferences and account controls. Introduce Circle with social publishing (V1-B) and the Messages entry inside Circle with messaging (V1-C). Keep unavailable social controls out of the pilot so every visible destination has a use.
+
+**Today header.** Place a text button labeled `Modes` beside the date, wrapping below it when space is tight. It opens a list of visible modes in a stable order. Each row has the mode icon, name and a short description of its contents. Selecting a row opens its overview without starting a session or creating a record. This keeps the full bookshelf or ledger reachable even on a day with no entries. Test whether people find an overview in two taps from Today without prompting.
+
+| Modes list | Overview and history | Separate action on Today |
+|---|---|---|
+| Focus | Tasks, timer and session history | Start a session without requiring a task. For an existing session, show its current controls instead of another start button. |
+| Read | Bookshelf and reading history | `Update page` beside the current book opens its editor. With no books, offer `Add book`. |
+| Intake | Water and coffee totals with separate histories | Show the saved water amount and unit on the log button. `Log coffee` opens a choice of cups or shots. |
+| Money | Manual accounts, transactions, budgets and savings | `Add transaction` opens an editor without showing balances. If setup is incomplete, prompt for the missing currency or account first. |
+
+**Visibility and return paths.** `Manage modes` at the end of the list opens the same visibility settings as `You` > `Settings` > `Modes`. If all modes are hidden, replace the picker with `Choose modes` on Today. Hiding a mode removes its ordinary shortcuts and summaries, never its history or pending writes. Test keeping an ongoing Focus session's controls reachable until it ends, without showing the hidden task title. Restoring a mode should bring back its records without creating a second copy.
+
+**Component behavior to test:**
+
+- Use a scrollable sheet on a phone and a bounded dialog when space permits. Use one labeled 48×48 minimum target per row, with no nested switches. Support keyboard selection, a visible close action, Back and Escape. Dismissal returns focus to the trigger. Choosing a mode closes the picker; Back from its overview returns directly to Today at the prior scroll position.
+- Keep the same editor for shortcuts and history corrections. Returning from a record opened in Progress restores the selected day and filter. Preserve the draft and selected record through rotation or split view. Confirm before discarding unsaved changes.
+- Keep common actions on Today even when the mode picker is closed. Test [water capture, correction and recovery](#721-today-and-intake-study) without navigating away from a running timer.
+- While preferences load, reserve the header space and name what is loading. On failure, offer retry without showing another account's modes. A failed summary leaves other loaded modes usable. Distinguish these states from no entries and all modes hidden.
+
+For a discovery test, show only Read with no current book. Ask someone to find the bookshelf without naming the `Modes` button. Record their first choice and check that no water action remains.
 
 ### 5.3 Actions, selection, and surfaces
 
@@ -494,6 +580,38 @@ The proposed 0–4 intensity counts distinct modes with qualifying recorded acti
 - Focus excludes pause/break time; unknown book total is not 0% or 100%; water target visuals stop escalating after attainment; coffee and water remain separate.
 - Money shows manual balances, income/expense, plans, and savings status separately. Bigger values do not imply better progress; savings planning does not create assets or move funds.
 
+#### 7.1.1 Reading the activity calendar
+
+**Mobile proposal for M00-T09.** Can someone spot a pattern across a month and find out what they recorded on a particular day? Compare the two treatments below with identical synthetic records, dates, labels and controls. The [PRD contribution rules](../PRD.md#15-shared-progress-and-contribution-calendars) remain proposed. [M08-T02/T03](../milestones/08-personal-experience.md#ordered-tasks) cover calculation and implementation.
+
+**Compare one visual difference at a time.** In the month view, keep the date legible above the mark. Give today a text label and the selected date a separate outline and selected state. Neither changes the activity mark.
+
+| Treatment | What a day shows | What to test |
+|---|---|---|
+| A. Shaded square | A single square uses the §3.4 activity scale. Include a count beside the mark in the day list. | Can readers distinguish an empty day from one recorded mode without relying on adjacent shades? |
+| B. Four lines | Reserve four short horizontal lines in a fixed order, top to bottom: Focus, Read, Intake, Money. Draw a solid stroke only at the position of each recorded mode. The legend labels each position. | Can readers distinguish a Focus and Read day from an Intake and Money day, even though both have two marks? Do gaps look like missed goals? |
+
+Test B first for the week and month because it preserves which modes contributed. Keep the marks noninteractive inside a single date target. Never turn missing lines into a checklist to complete. If people need the legend for every date or read the gaps as failures, prefer the simpler square with named activities in day detail. Check essential strokes against both backgrounds at 3:1 or better in each theme.
+
+**From Today to a specific day.** Today shows a compact week summary. Opening it takes the reader to that week in Progress. Test Month as the default for a direct visit. Week, Month and Year share a selected date and mode filter. Year groups the overview by month; choose a month to inspect its dates rather than tapping tiny annual cells. Selecting a day opens details below the calendar or alongside it when both panes fit. Back restores the original period, filter and scroll position.
+
+**Fit and access.** Seven 48-unit targets with six 8-unit gaps need 384 units of content width. With 16-unit gutters on each side that takes 416 usable units before any extra padding. Measure the actual pane and scaled labels. When they do not fit, keep a compact noninteractive overview and offer a dated list with full-width targets and a date picker. Keep the list available at every width. Announce the period summary first, then the selected date, named modes and sync state. Support keyboard date selection and visible focus without requiring a stop on every day of the year.
+
+**Day detail and filters.** Count each qualifying mode once per day. A single-mode filter replaces the four-line mark with presence or absence for that mode. Show the relevant measures in detail:
+
+| Mode | Qualifying event | Day detail |
+|---|---|---|
+| Focus | Saved positive focus time or a completed task | Focused minutes, sessions and completed tasks separately. Split minutes at local midnight; count the session on completion day. |
+| Read | Positive page progress or a confirmed finish | Pages advanced and books finished, recomputed after corrections. |
+| Intake | A valid water or coffee entry | Water volume and optional target, cups and shots separately. More drinks never darken the mark. |
+| Money | Transaction, savings update or explicit plan review | Activity type with amounts hidden by default. Opening a plan does not count as reviewing it. |
+
+**Keep activity, goals and sync separate.** A scheduled rest day can still contain a log. Show `No entries` only for a loaded day. Show `Rest day` or `Goal not met` only for the applicable goal and effective date, never infer a missed goal from a blank or future date. Label local contributions `Waiting to sync` and include them once. Preserve pending edits on retry. A failed period load offers `Retry` instead of painting an empty year. Hiding a mode on Today does not filter Progress.
+
+**Poster boundary.** Rebuild any weekly motif from only the selected, shareable fields. Omitted modes must not affect the count, shade, line positions, legend or accessible summary. Do not copy the private calendar into the [poster snapshot](../MOBILE_TECH_SPEC.md#171-structured-snapshot).
+
+**Walkthrough.** Use a labeled synthetic day with a completed task, a book update, water and coffee. Expect three contributing modes. Remove the only qualifying book update: two remain. Remove coffee while retaining water: still two. Ask the participant to identify the remaining modes, find the pending entry and distinguish a rest day from an unloaded day. Repeat at 200% text, in Light and Dark, and after a split-view resize. Record mistakes before choosing a motif.
+
 ### 7.2 Personal-domain component coverage
 
 | Area / release | Compositions and components | Required edge states |
@@ -509,6 +627,96 @@ The proposed 0–4 intensity counts distinct modes with qualifying recorded acti
 | Progress / V1-A | Contribution grid, period/mode filters, goal summary, metric chart/table, selected-day timeline, shareable recap entry | Empty/partial/loading, timezone boundary, corrected history, hidden/unavailable values; rest/restart without guilt |
 
 Goal bars/rings show numeric actual/target separately; visual saturation stops at the goal while over-target numbers remain truthful. This does not erase records or turn unlimited spending/intake into achievement.
+
+#### 7.2.1 Today and Intake study
+
+**Mobile proposal for M00-T09.** Test whether someone can record a drink, correct it and tell where the change is saved. Use labeled synthetic data and English pilot copy. [M03](../milestones/03-water-vertical-slice.md#ordered-tasks) covers water first. Coffee, target history and reminders belong to [M06](../milestones/06-intake-mode.md#ordered-tasks). Full Today composition belongs to [M08](../milestones/08-personal-experience.md#ordered-tasks).
+
+**Water on Today.** Keep the daily total, log action and latest entry together in one unboxed group. The total answers how much the user recorded today. The latest entry shows amount and time so they can spot an accidental tap without leaving a running timer.
+
+1. With no preset, `Log water` opens a positive amount field, an explicit unit and an editable date and time. Offer `Save entry` and `Cancel`. A target, reminder or saved preset is never required. With a preset, `Log {amount} {unit}` records it directly. `Other amount` opens the editor without changing the preset. Spell out `US fl oz` when selected.
+2. While saving, guard against a second submission. After the local write succeeds, update the total and announce the new entry once without moving focus. Keep `Edit` beside the entry after any brief feedback disappears. Let the user deliberately log another drink even while the first awaits sync.
+3. `Edit` opens that record, identified by time and amount. `Save changes` replaces its contribution. Moving the entry across midnight updates both days. `Delete entry` names the amount and date before confirmation; cancel keeps the entry. Never use a negative drink to reverse a log.
+4. For an older record, open `Modes` > `Intake` > `Water`, choose the day and select the entry. Keep the selected day when returning from an edit. On a wide window, put the editor beside history only when both fit. At 200% text or with the keyboard open, stack the fields and keep Save and Cancel reachable.
+
+**Feedback belongs to the affected entry.** Apply the [mobile sync proposal](../MOBILE_TECH_SPEC.md#11-offline-synchronization) only within an authorized account. These are copy and interaction candidates, not an offline guarantee.
+
+| Condition | Proposed feedback | Action and effect |
+|---|---|---|
+| Loading, empty or unavailable | `Loading water entries…`, `No water logged today` or `Couldn’t load water entries` | Show the empty state only after a successful read. Offer retry on failure. Never replace an unknown total with zero. |
+| Local write failed | `Couldn’t save on this device` | Keep the draft and previous total. `Try again` retries the local save. |
+| Local write succeeded | `Saved on this device. Waiting to sync.` | Include the entry once in the local total. After restart, show the same pending entry when the owner can access it again. |
+| Sync in progress or confirmed | `Syncing…` or `Synced` | Only mark the entry synced after acceptance of its latest change. An earlier acknowledgement must not erase a pending edit. |
+| No reply after sending | `Saved on this device. Sync not confirmed.` | `Retry sync` resends the same operation within the supported retry window. A correction is a separate change on the same entry, ordered after the original. |
+| Another device changed or deleted the entry | `Entry changed on another device` or `Entry deleted on another device` | `Review changes` preserves the local draft for comparison. Do not silently overwrite or restore a deleted entry. |
+
+**Coffee and optional goals.** From Today, `Log coffee` opens separate `Log 1 cup` and `Log 1 espresso shot` actions. `Other amount` allows a positive count, an explicit kind, time and an optional private note. Show cups and shots separately in history. Neither changes the water total. Without a water target, show the total alone. With a target, stop the meter at the goal but keep showing the actual amount. Apply target changes from the chosen effective date. Ask for notification permission only when the user enables water reminders. Denial leaves logging available.
+
+**Prototype walkthrough:** Use the [Intake correction example](../PRD.md#13-intake-mode) as a synthetic fixture, not a suggested serving. Start with no entries today, a saved 250 mL preset and an active Focus session. Ask the participant to log water offline, correct it to 200 mL, reopen Today and find yesterday's entry. Record the first control chosen, interactions to log (at most two), how they find Edit and whether they expect to log again after a lost reply. The expected local total is 200 mL, not 450 mL. Repeat with a failed local save: the prior total must remain unchanged. Check both themes, keyboard and screen-reader access across §4.3. A walkthrough tests understanding; M03 still needs real restart, replay and concurrency evidence.
+
+#### 7.2.2 Focus tasks and timer
+
+**Mobile proposal for M00-T09.** Test whether people can leave the timer, record something else and return to the same session. The [Focus requirements](../PRD.md#11-focus-mode) and [timer defaults](decisions/0003-product-defaults.md#accepted-defaults) govern the behavior. The labels and placements below are candidates for the English pilot.
+
+**Tasks.** Open `Modes` > `Focus` to review Today, upcoming, overdue or completed tasks. `Add task` needs only a title. Keep `Show on Today` separate from the due date so someone can work ahead. Notes and labels are optional. Use a checkbox to complete or reopen a task and a separate action to start a session. Finishing one never finishes the other. If the list is empty, keep both `Add task` and `Start focus` available.
+
+**Timer.** `Start focus` on Today opens the same setup as Focus. Choose `Pomodoro` (time remaining) or `Stopwatch` (time elapsed), optionally attach a task or label, then start explicitly. Give the time and current phase the strongest emphasis. Keep Pause or Resume within reach and separate the destructive action from both.
+
+| Moment | Interaction to test |
+|---|---|
+| Running or paused | Today shows the current session instead of a second Start action. `Pause` freezes elapsed work; `Resume` continues that session. Back, switching modes and resizing never pause, resume or restart it. |
+| Ending a session | `Finish early` on a countdown offers `Save interrupted session`, `Discard session` or a return to the timer. `Finish` completes a stopwatch session. Confirm discard and count no time for it. Closing the prompt never discards work. |
+| Countdown ends | Stop at the planned end. Offer `Start short break` after intervals one through three and `Start long break` after the fourth. Editable defaults are 25 minutes of focus, 5 minutes for a short break and 15 for a long one. Neither a break nor the next interval starts automatically. |
+| Saving the result fails | Keep the end time fixed. If local saving fails, offer `Retry save` for the same session. If only sync is pending, show `Saved on this device. Waiting to sync.` Retrying must not create another completion. |
+| In Read or Intake | Keep the current editor and keyboard focus in place, even at countdown completion. On returning to Today, show the current phase or the completed interval. Never open a completion dialog over a draft. |
+| Reopening the app | While restoring, show `Checking your session…` without a new Start action. Restore the running, paused or finished state from saved timing data. If a clock change or reboot makes elapsed time uncertain, offer `Review session` instead of guessing a duration. |
+| Another device | Online, offer to return to or end the existing session. For overlapping offline sessions, preserve both for review without counting disputed time twice. The resolution policy remains open. |
+
+**History.** Show focused minutes, completed sessions and completed tasks separately. Exclude pauses and breaks. Split work across local midnight and count the session on its completion day. Allow task, label and private note corrections or session deletion, never manual duration edits or backfilled sessions. Deleting a task preserves its recorded sessions. Keep task titles and notes off recap previews by default.
+
+**Walkthrough.** With labeled synthetic data, start a countdown without a task, log water, pause, reopen the app and resume. Let it expire while editing a reading update. Check that the draft survives and Today shows one completion with no break running. Repeat with alerts denied: a notification is optional, never the time source. Check for shifting digits (§3.8), reachable controls at 200% text, and screen-reader announcements on phase changes rather than every second. The [mobile timer design](../MOBILE_TECH_SPEC.md#15-focus-timer-engineering) still needs [M05](../milestones/05-focus-mode.md#ordered-tasks) device, recovery and concurrency tests after M03.
+
+#### 7.2.3 Read bookshelf and page updates
+
+**Mobile proposal for M00-T09.** Test whether readers can find where they stopped, even without cover art or a known page count. Use the [Read requirements](../PRD.md#12-read-mode) for scope. [M04](../milestones/04-read-mode.md#ordered-tasks) follows M03 and still requires working persistence and sync.
+
+**Bookshelf.** Open `Modes` > `Read` to browse `Reading`, `Want to Read` and `Finished`. Start with a text list, like a table of contents. Align titles on a common left edge, set the author underneath when known and give the current page a consistent position. Place an approved cover at the trailing edge. Without one, let the title use the space. A missing or failed image needs no invented cover, blank tile or repeated book icon. At large text sizes move the page below the title. On wider screens keep the shelf visible beside the selected book when both fit.
+
+| Situation | Proposed interaction |
+|---|---|
+| First book | Offer `Add book` after the empty library loads. Ask for a title and shelf. Leave author, total pages, dates and private notes optional. If only the Reading shelf is empty, offer the other shelves. A failed load gets `Retry`, not an empty library. |
+| Several books in progress | On Today, put `Update page` beside each active title. Include the title in the accessible action name. Open that book directly without asking the reader to pick it again. |
+| Page update | Show the previous position separately from the `Current page` field and editable `Reading date`. Reject negative pages and values above a known total without losing input. With no total, show `Page {current}` and omit the percentage and progress bar. |
+| Last page | Save the page independently. Ask `Mark as finished?` with `Mark as finished` and `Keep reading`. Offer explicit completion even without a total. Never publish on completion. |
+| History | Edit or delete a dated position rather than adding a compensating entry. Recalculate subsequent changes and affected days. Before removing a book with history, explain the effect on totals and any published snapshots, then ask for confirmation. |
+
+**Recovery and privacy.** Preserve the selected book and draft across resize and timer completion. Show pending sync only after local save. If two devices edited the same book from the same version, show both dated positions for review. Do not add the advances together or silently choose the higher page. Keep private notes out of Today and automatic recap fields. In Progress, separate pages advanced, reading days and finished books so each optional goal uses the right measure.
+
+**Walkthrough.** With labeled synthetic books, ask a reader to update the one with a long title, no cover and no known total. Use the [page history example](../BACKEND_TECH_SPEC.md#14-read-service): moving from page 40 to 58 adds 18 pages. Correct that entry to 55 and expect 15 pages advanced. Confirm that the other book stays unchanged and the reader can finish the first book without inventing a total. Repeat in both themes at 200% text and check keyboard and screen-reader access to each book's action.
+
+#### 7.2.4 Money records and plans
+
+**Mobile proposal for M00-T09.** Test whether people can distinguish a change in recorded balances from a change in their plans. All accounts are manual, including Bank and E-wallet. The [Money requirements](../PRD.md#14-money-mode) govern the study. Currency support, precision and [M07 implementation](../milestones/07-money-mode.md#ordered-tasks) remain open.
+
+**Two entry points.** `Add transaction` on Today opens the editor without first exposing balances. `Modes` > `Money` opens the overview. Lead with `Recorded balance` across accounts, followed by a dated income and expense summary. Group recent transactions by date with amounts aligned at the end of each row. Keep `Monthly plan` and `Savings goals` below the account history as separate destinations so neither reads as another account. Show the period on the report, not on the current balance.
+
+**First entry.** If setup is incomplete, ask for one base currency and explain that the user cannot change it once monetary records exist. `Add account` asks for a name, type (Cash, Bank, E-wallet or Other), opening balance and effective date. Return to the original transaction draft. Offer setup only after confirming there are no accounts. While loading or after a failed read, show progress or retry instead of a zero balance or a second setup prompt.
+
+| Editor choice | Inputs and effect |
+|---|---|
+| `Expense` or `Income` | Show a positive amount with its currency, account, editable category, date and time, and optional note. The type determines direction. If an expense exceeds the recorded balance, explain that the resulting balance will be negative and offer `Save expense` or `Edit amount`. |
+| `Transfer` | Label the accounts `From` and `To`. Require different accounts, one positive amount and a date and time. Allow a note. `Record transfer` updates both accounts together without moving real funds. Record any fee as a separate expense. |
+| `Adjust balance` in account detail | Show the correction separately from income and expenses, just like the opening balance. Keep history when renaming or archiving. Offer deletion only for an eligible empty account. |
+
+**History and recovery.** Filter by period, account, category or type. Show the expense breakdown by category for the selected period. Editing or deleting a transfer affects both accounts together, including when opened from one account's history. Preserve the selected row and filters on return. If local saving fails, retain input and leave both balances unchanged. After local success, mark pending changes in both views. Retry the same operation after a lost reply. Show competing revisions for review instead of overwriting either amount.
+
+**Monthly plan.** Select a month to open its one saved plan or start a draft. Copying a previous month requires review and confirmation. Compare actual expenses with each category budget. List planned savings separately. Show unallocated income only when the user supplies planned income. Saving changes no balances. Only `Mark as reviewed` records a private dated review.
+
+**Savings goals.** Ask for a name, target amount and optional date. Place `Record contribution` beside the goal history with the explanation `This updates your goal. Your account balances stay the same.` Contributions do not reserve funds or count as expenses. Allow progress above the target without publishing. Reject withdrawals and corrections that would take progress below zero.
+
+**Privacy and layout.** `Hide amounts` masks values in summaries, lists, detail panes, charts and accessibility labels. Use `Amounts hidden` rather than a fake zero. Keep Today and notifications free of amounts by default. On a large iPad, test history beside transaction detail. Narrow to split view with an unsaved edit: retain the draft, keep Save reachable, and never reveal hidden values. A private plan poster must identify the month, planned allocations and percentage denominator. Exclude exact amounts by default and inspect the preview, accessible text and metadata.
+
+**Walkthrough.** Use the PRD's synthetic rupiah example, not a default currency. Start with Rp500,000 in Cash and Rp1,000,000 in Bank. Record Rp200,000 from Bank to Cash. Expect Cash Rp700,000 and Bank Rp800,000, with combined balances still Rp1,500,000 and no income or expense. Record a separate Rp200,000 goal contribution. Ask which figures changed before revealing the totals again. Only goal progress should change. Repeat with a lost transfer acknowledgement. This tests comprehension; [atomicity and exact arithmetic](../BACKEND_TECH_SPEC.md#16-money-service) need real M07 tests.
 
 ### 7.3 Chart rendering and platform ownership
 
@@ -540,6 +748,30 @@ A template defines type/version, approved font/assets, fixed export dimensions, 
 - Test the actual image at export and reduced feed size, with long localized content. A UI palette check does not prove poster legibility.
 - External export warns that downloaded images/screenshots cannot be recalled.
 
+#### 8.1.1 Choosing what goes on a poster
+
+**M00-T09 proposal.** Test whether the author can predict what another person will see. Use a small set of layouts for the [CARD-07 outputs](../PRD.md#card-07--initial-template-coverage). The names below describe compositions for comparison, not a final template catalog.
+
+| Composition | What leads and why | Supported examples |
+|---|---|---|
+| Single entry | Give one selected result the most space. Keep its unit or completion label beside it so the meaning survives a small preview. | Focus task or session milestone, reading page update, finished book, savings milestone. |
+| Period recap | Lead with the period, then the chosen activity. Align related measures as short rows so the reader can compare them without a wall of cards. | Daily or weekly Focus, water or coffee summaries, reading recaps, selected monthly Money recap, daily or weekly combined recap. |
+| Monthly plan | Put `Planned allocations` and the month above the categories. Label the percentage basis beside the figures so a plan cannot be mistaken for actual spending. | Saved monthly Money plan. Distinguish planned savings from expense budgets. Say whether the denominator includes all allocations or only the selected categories. |
+
+Keep author attribution and the period visible in each layout. Try the §3.7 date treatment as the shared motif. Let a long book title wrap in place of a cover. If a layout cannot fit essential content, offer another layout or fewer optional fields before export. A reflection can accompany a recap or plan even when no goal was reached.
+
+**Adapting Four Lines.** In a weekly recap, offer a day-by-day graphic only when the author selects that detail. Selecting a weekly total does not disclose which days were active. Unlike the private calendar, use one labeled row per included mode and seven dated columns. Pack rows together without gaps for omitted modes. With only a weekly total selected, omit the graphic. Give each visible mark a text equivalent derived from the same selection.
+
+**Private flow (V1-A).** Open `Create recap` from Progress or an eligible record. Choose the period and sources, then review included fields before choosing a layout. Start with no exact Money amounts, account details, task titles or notes. Keep image preview and accessible text available together. Use separate `Save privately` and `Export image` actions. Before external export, explain that the app cannot recall copies. Cancellation returns to the draft. Neither action publishes a post.
+
+**Publication (V1-B only).** Default to followers. Offer public visibility only for eligible public accounts. Show the chosen audience beside the exact [server preview](../MOBILE_TECH_SPEC.md#173-published-card-flow). If required records are pending, explain what must sync. If rendering fails, preserve the draft and offer retry. A change to the source, selection, audience or template invalidates the old confirmation. Require a fresh preview and explicit `Publish`. Later source edits never silently rewrite an existing post.
+
+**Comparison tests for [M08-T04–T07](../milestones/08-personal-experience.md#ordered-tasks):**
+
+- Use two synthetic weeks with identical selected Focus and Read activity but different unselected Intake and Money histories. Compare the rendered image, labels and accessible text. No difference should reveal an omitted mode. Repeat with identical weekly totals but different active days and the graphic off.
+- Export a percentage-only savings milestone. Check that neither the target nor the contribution amount enters the renderer input, image, accessible text or metadata. Repeat for public data and link previews when V1-B exists.
+- At normal feed size, ask a reader to identify the author, period and whether the figures are planned or recorded. At 200% app text, check that preview controls remain reachable without changing the export dimensions. Verify that switching app themes leaves the selected poster variant intact.
+
 ### 8.2 Publishing and social inventory
 
 | Component family / release | Contract |
@@ -558,6 +790,26 @@ A template defines type/version, approved font/assets, fixed export dimensions, 
 
 The feed uses finite batches, deliberate Load Older, and a caught-up ending. New content does not jump the scroll position. Likes/comments do not affect personal heatmaps or rank whose progress matters. Share sends a link/reference; repost publishes a source reference to followers. Neither can widen source permissions.
 
+#### 8.2.1 A short visit to Circle
+
+**Mobile proposal for M00-T09, not part of the personal pilot.** Test whether someone can find a friend, respond to a progress card and return to Today without losing their place. [V1-B](../milestones/13-mobile-social-v1b.md#ordered-tasks) requires [A0 moderation](../milestones/12-admin-safety-a0.md#exit-gate), approved policies and named operators before public launch.
+
+**One reading column.** Put `Find people` and `Notifications` in the Circle header. Lead each post with the author and publication time. Let the poster carry the activity period: a recap published today may describe last week. Follow it with the optional caption and labeled Like, Comment and Share controls. Separate posts with space rather than putting another card around the poster. On wide screens, open the selected discussion beside the feed when it fits. Back returns to the same post or the nearest available one if access changed.
+
+| Moment | Proposed response |
+|---|---|
+| First visit | Load only the viewer’s own posts and permitted posts from followed accounts, newest first. If the result is empty, offer `Find people` and `Back to Today`. Never fill gaps with suggested posts. |
+| Reading | New arrivals make `Show new posts` available without moving the current post. A like or comment never changes the order. Keep the reading position when retrying a failed page. |
+| End of a batch | If unseen posts remain, offer `Show more`. Show `You’re caught up` only after reaching the previous visit boundary with no newer posts waiting. Offer `Back to Today` and, if available, `Load older posts`. A failed load offers `Retry` instead. Batch size and the visit boundary still need validation. |
+| Responding | Toggle one like per viewer. Restore the previous state on a rejected change. Keep a failed comment draft while access remains valid. Allow one reply level. Authors can edit or delete their own comments; post owners can remove comments on their posts. |
+| Sharing | Explain that copying a link keeps the original audience. Only the author can export an image. Use a generic preview for restricted links. Omit repost and message actions until V1-C. |
+
+**Finding people.** Search by username or display name. A private result shows only discoverable profile fields. `Request to follow` changes to `Requested` when confirmed and offers cancellation. The owner can approve or decline. Pending requests never unlock thumbnails, counts or comments. Public accounts support direct follow. Explain that removing a follower revokes followers-only access but does not hide public posts.
+
+**Safety and notifications.** Put `Report` on the relevant post, comment or profile. Identify the item and reason before submission. Explain separately that `Block` removes the follow relationship and stops new contact. Keep notification previews generic. On opening a notification, check current access before displaying media or accessible text. Replace revoked content with `Post unavailable` and a way back, without briefly showing cached details.
+
+**Walkthrough.** With labeled synthetic posts, open a discussion, receive a newer post, reply and return. Check that the reader stays at the original post. Ask them to finish reading new posts and return to Today without opening older ones. Repeat with a failed page and a revoked notification target. Check both themes, 200% text, keyboard focus and screen-reader announcements across §4.3.
+
 ### 8.3 Messaging inventory — V1-C / web W3
 
 | Component family | Contract |
@@ -571,6 +823,14 @@ The feed uses finite batches, deliberate Load Older, and a caught-up ending. New
 | `ConversationSafetyMenu` | Authorized block/report controls, explicit effect, safe navigation after revocation |
 
 No group chat, calls, voice/video, arbitrary uploads, or unapproved read receipts/typing indicators are introduced by this catalog. Keyboard behavior respects IME composition; Send is not triggered by every Enter key event indiscriminately.
+
+#### 8.3.1 Reposts and messages
+
+**Later study for [M17](../milestones/17-reposts-and-messaging.md#ordered-tasks).** `Repost` offers an attributed reference to a currently public card with `Undo repost`. `Send in message` shares a reference privately. Neither action grants access. Keep a public card’s author and source visible while authorized. Suppress the repost if the source becomes private, even if the viewer can still see the original as a follower.
+
+Open `Messages` from Circle with an accessible unread count. Separate conversations from requests. Offer Accept, Decline, Block and Report before a request becomes a conversation. Follow approval does not grant messaging consent. Contact defaults remain open. A conversation supports text and permitted cards only. Preserve the draft when the keyboard opens or the window narrows. Show pending, sent, failed or unconfirmed delivery. Retry with the same message identity and recheck contact permission. `Sent` does not mean read.
+
+**Revocation test.** Send a followers-only card to an approved follower, then remove that follower. Reopen the thread after reconnecting. The card must read `Card unavailable` with no stale thumbnail, title, amount or accessible description. Block the sender and retry a pending send: no new message or request should arrive. Reporting submits only the messages deliberately selected for review. These are test expectations, not evidence of delivery or moderation readiness.
 
 ## 9. State, feedback, and motion
 
