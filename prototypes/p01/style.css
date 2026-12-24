@@ -62,12 +62,12 @@ button:active,select:active { transform: translateY(2px); }
   .options { gap: 12px; }
   .brand { justify-content: space-between; width: 100%; }
   .brand small { font-size: .8125rem; }
-  html { scroll-padding-bottom: 100px; }
+  html { scroll-padding-bottom: calc(7rem + env(safe-area-inset-bottom)); }
 }
 .options label { font-size: .875rem; gap: 4px; }
 select { padding: 6px 8px; }
 .shell { max-width: 1200px; margin: auto; display: flex; flex-direction: column-reverse; min-height: 85dvh; }
-nav { position: sticky; bottom: 0; background: var(--panel); display: flex; gap: 8px; justify-content: space-evenly; padding: 8px 8px max(8px, env(safe-area-inset-bottom)); border-top: 1px solid var(--rule); z-index: 1; }
+nav { position: sticky; bottom: 0; background: var(--panel); display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 4.4rem), 1fr)); gap: 4px; justify-content: space-evenly; padding: 8px 8px max(8px, env(safe-area-inset-bottom)); border-top: 1px solid var(--rule); z-index: 1; }
 nav button { border-radius: 0; flex-direction: column; padding: 6px; gap: 3px; text-decoration: none; font-size: .875rem; flex: 1; }
 nav [aria-current] { font-weight: 700; box-shadow: inset 0 -3px var(--ink); }
 main { padding: 24px 16px; flex: 1; }
@@ -121,6 +121,7 @@ body:has(dialog[open]) { overflow: hidden; }
 /* Reuse the licensed Hugeicons contact sheet only in this local comparison. */
 i { display: inline-block; width: 24px; height: 24px; flex: none; background: url('../../apps/mobile/test/goldens/catalog_icons_light.png') var(--x, -162px) var(--y, -288px); mix-blend-mode: multiply; }
 i.progress,i.read { --x: -342px; }
+i.circle { --x: -522px; }
 i.intake { --x: -522px; }
 i.you,i.money { --x: -702px; }
 i.focus,i.read,i.intake,i.money { --y: -388px; }
@@ -140,7 +141,7 @@ dialog button:not(.primary),dialog h2,nav button:not(.primary),.timer h2 { backg
 @media (min-width:600px) and (min-height:480px) {
   .shell { flex-direction: row; align-items: start; }
   nav button:not(.primary) { background-color: var(--paper); }
-  nav { top: 0; flex: 0 0 6rem; flex-direction: column; background: transparent; border: none; padding: 32px 8px; max-height: 100dvh; overflow: auto; }
+  nav { display: flex; top: 0; flex: 0 0 6rem; flex-direction: column; background: transparent; border: none; padding: 32px 8px; max-height: 100dvh; overflow: auto; }
   nav [aria-current] { box-shadow: inset 3px 0 var(--ink); }
 }
 @media (min-width:840px) {

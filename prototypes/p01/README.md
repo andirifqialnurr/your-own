@@ -1,4 +1,4 @@
-# P01–08: Personal journal prototype
+# P01–09: Personal journal prototype
 
 Open [index.html](index.html) from the checkout in a recent Chromium browser. No server or installation is needed. Use sample values only. Reload to discard changes. The timer is a foreground interaction study, not a background alarm.
 
@@ -105,6 +105,26 @@ node prototypes/p01/tests/profile-smoke.mjs "/path/to/chrome-headless-shell"
 ```
 
 The test uses an already-installed browser, opens two isolated sample tabs and writes its screenshots/diagnostics to a temporary directory. See [P08 validation and Delivery Gate](P08-VALIDATION.md) for the 192 layout cases, interaction record and limits.
+
+## P09: A short visit to Circle
+
+Open Circle for an empty, tab-only social study. It does not enable production social features or contact anyone. The [Circle proposal](../../docs/cookbook/design-system.md#821-a-short-visit-to-circle), M13 and the A0 moderation gate remain unchanged. Reposts and messages are not included.
+
+1. From Progress, prepare a poster. Private save/export does not create a post. Choose Review for Circle (sample), inspect the exact image/text, then explicitly Publish to this tab. Followers is the default even for a public sample profile. A private profile cannot choose Public. The simulation conservatively requires no pending sample changes in any selected mode.
+2. Compare the Me, follower and other-reader contexts under Viewer preview. Remove follower approval to test revocation. Changing You to Public never widens an existing followers-only post. Changing it to Private narrows existing sample posts; changing back does not automatically widen them.
+3. Use Find sample people to filter two explicitly fictional profiles. Public A can be followed directly. Private B requires a request and a separate simulated approval under Test sample social states. Requests alone reveal no poster. Load a sample following feed is an explicit fixture action, not recommendations filling an empty feed.
+4. Read a two-post batch. Load older posts deliberately. Simulate a new post while a discussion draft is open: it waits behind Show new posts instead of shifting the current feed. Likes and comments never rank posts or change the personal calendar.
+5. Try failures for likes, comments, publication, paging or reports. Failed comments keep their draft while access remains. A reply has one level; own comments can be edited/deleted. Access loss clears the affected discussion and its draft.
+6. Share a local reference, such as `#circle-post=sample-a1`. It contains no filesystem path, grants no access and is not portable to another tab/device. The clipboard can fall back to manual selection. Only your own snapshot offers a PNG download, with an external-copy warning.
+7. Report a selected post/comment to a local receipt, then block a sample profile. No operator receives the report. Blocking removes the follow relationship; unblocking does not restore it. Notifications contain generic references and recheck simulated access when opened.
+
+All fixtures live in the same JavaScript process. Viewer flags and DOM removal are **not authorization** and are not safe substitutes for server checks or private-media delivery. Source changes leave published sample snapshots unchanged, with an owner warning when their original preview is no longer current. Real accounts, publication, moderation, push, app links and secure cache invalidation remain unimplemented.
+
+```bash
+node prototypes/p01/tests/circle-smoke.mjs "/path/to/chrome-headless-shell"
+```
+
+The test writes sample screenshots and an own-post PNG download to its temporary directory. It also exercises privacy projections, 192 layout cases and unchanged personal totals. See [P09 validation and Delivery Gate](P09-VALIDATION.md). P01–P09 are now available for visual review; they are not nine completed production features or M00-T09 acceptance.
 
 ## Assets
 

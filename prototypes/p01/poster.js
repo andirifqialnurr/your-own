@@ -1,4 +1,4 @@
-/* global $, doc, element, action, checkbox, show, dialog, navigate, posterSources, posterRenderer, sampleToday, date, ordinal, selected */
+/* global $, doc, element, action, checkbox, show, dialog, navigate, posterSources, posterRenderer, sampleToday, date, ordinal, selected, pendingChanges */
 'use strict';
 
 {
@@ -351,6 +351,22 @@
     $('#poster-status').textContent = 'Snapshot saved in this tab only. Reloading clears it.';
   };
   $('#export-poster').onclick = () => { if (ready) exportFiles(ready); };
+  $('#review-circle').onclick = () => {
+    if (!ready) return;
+    const candidate = ready;
+    const catalog = data();
+    const selectedModes = kind.value === 'plan' ? ['Money'] : kind.value === 'entry'
+      ? [entries(catalog).find(entry => entry.key === entryKey)?.mode]
+      : [...catalog.keys()].filter(mode => [...selections].some(id => id.startsWith(`${mode}:`)));
+    doc.dispatchEvent(new globalThis.CustomEvent('circlecompose', { detail: {
+      snapshot: JSON.parse(JSON.stringify(candidate.snapshot)), text: candidate.text, blob: candidate.blob,
+      current: () => {
+        try { return ready === candidate && JSON.stringify(snapshot()) === JSON.stringify(candidate.snapshot); }
+        catch { return false; }
+      },
+      pending: () => selectedModes.filter(mode => pendingChanges.get(mode)?.count),
+    } }));
+  };
   doc.addEventListener('posteropen', open);
   doc.addEventListener('posterchange', () => {
     if (!opened) return;

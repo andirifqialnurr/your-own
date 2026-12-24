@@ -1,4 +1,4 @@
-/* global $, doc, element, action, checkbox, show, dialog, navigate, render, modes, visible, firstUse, setupComplete:writable, previewPreferences, pendingChanges */
+/* global $, doc, element, action, checkbox, show, dialog, navigate, render, modes, visible, firstUse, setupComplete:writable, previewPreferences, pendingChanges, circlePreview */
 'use strict';
 
 {
@@ -10,6 +10,7 @@
   let verified = false;
   let paused = null;
   let screenGeneration = 0;
+  let lastProjection = '';
   const content = $('#setup-content');
   const message = $('#setup-message');
   const step = $('#setup-step');
@@ -313,7 +314,14 @@
     show('Profile preview', ...rows);
   }
 
+  circlePreview.identity = () => ({ name: profile.name || 'Sample reader', username: profile.username, visibility: profile.visibility, bio: profile.publicBio ? profile.bio : '' });
+
   function updateProfile() {
+    const projection = JSON.stringify(circlePreview.identity());
+    if (lastProjection !== projection) {
+      lastProjection = projection;
+      doc.dispatchEvent(new globalThis.Event('circleidentity'));
+    }
     $('#owner-name').textContent = profile.name || 'Profile not set up';
     $('#owner-username').textContent = profile.username ? `@${profile.username}` : '';
     $('#owner-visibility').textContent = `${profile.visibility} profile · Preview only`;

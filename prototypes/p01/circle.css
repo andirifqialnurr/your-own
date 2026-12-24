@@ -1,0 +1,52 @@
+#circle { max-width: 960px; container-type: inline-size; }
+#circle .heading .actions { margin-top: 0; }
+.circle-intro { max-width: 65ch; margin-bottom: 16px; }
+.circle-tools { border-block: 1px solid var(--rule); padding-block: 12px; gap: 12px; }
+.circle-tools label { display: grid; gap: 6px; }
+#circle-view-tools summary { cursor: pointer; min-height: 48px; padding: 12px 0; }
+#circle-view-tools summary:hover { text-decoration: underline; text-underline-offset: 4px; }
+#circle-view-tools summary:active { text-decoration: underline; text-decoration-thickness: 2px; }
+#circle-view-tools[open] { flex: 1 1 100%; }
+#circle-view-tools select { width: min(100%, 24rem); }
+#circle-status:not(:empty) { margin-top: 12px; color: var(--ink); font-size: 1rem; }
+.circle-primary-actions { width: min(100%, 12rem); display: grid; }
+.circle-primary-actions button { width: 100%; }
+.circle-columns { display: grid; gap: 32px; margin-top: 24px; align-items: start; }
+#circle-feed { max-width: 34rem; }
+#circle-feed article + article { border-top: 1px solid var(--edge); margin-top: 32px; padding-top: 20px; }
+#circle-feed article > .row { margin-bottom: 12px; }
+#circle-feed article > .row .plain { font-weight: 600; justify-content: start; text-align: left; }
+#circle-feed img, .circle-modal img, #content > div > img { width: 100%; height: auto; aspect-ratio: 4 / 5; display: block; }
+#circle-feed details { margin-top: 8px; }
+#circle-feed summary, #circle-tests summary { cursor: pointer; padding-block: 12px; min-height: 48px; }
+#circle-feed summary:hover, #circle-tests summary:hover { text-decoration: underline; text-underline-offset: 4px; }
+#circle-feed summary:active, #circle-tests summary:active { text-decoration: underline; text-decoration-thickness: 2px; }
+#circle-feed details p, .circle-modal > p { white-space: pre-line; }
+#circle .plain { padding-inline: 6px; }
+#circle-feed .actions { gap: 4px 8px; margin-top: 0; }
+#circle-end { margin-top: 24px; display: grid; gap: 12px; justify-items: start; }
+#circle-discussion { border-top: 1px solid var(--edge); padding-top: 16px; scroll-margin-block: 16px; }
+#circle-discussion:focus-visible { outline: 3px solid var(--ink); outline-offset: 4px; }
+#circle-discussion > p { margin-top: 8px; }
+#circle-discussion form { display: grid; gap: 12px; margin-top: 20px; }
+#circle-discussion label, .circle-modal label { display: grid; gap: 6px; }
+#circle-comment { font: inherit; color: var(--ink); background: var(--panel); padding: 12px; border: 1px solid var(--edge); border-radius: 14px; width: 100%; min-height: 6rem; resize: vertical; }
+.circle-comment { margin-top: 16px; border-top: 1px solid var(--rule); padding-top: 12px; }
+.circle-comment p { color: var(--ink); font-size: 1rem; white-space: pre-wrap; }
+.circle-comment.reply { margin-left: 16px; }
+.circle-safety { border-top: 1px solid var(--edge); margin-top: 32px; padding-top: 16px; }
+#circle-tests { margin-top: 24px; border-top: 1px solid var(--rule); }
+#circle-tests label { display: grid; gap: 6px; max-width: 25rem; margin-top: 12px; }
+#circle-tests button { text-align: left; }
+#circle-scene-status:not(:empty) { margin-top: 12px; color: var(--ink); }
+.circle-modal { display: grid; gap: 12px; }
+.circle-modal a { color: var(--ink); border: 1px solid var(--edge); border-radius: 14px; padding: 10px 14px; min-height: 48px; display: flex; align-items: center; cursor: pointer; text-underline-offset: 4px; }
+.circle-modal a:hover { box-shadow: inset 0 0 0 1px currentColor; }
+.circle-modal a:active { transform: translateY(2px); }
+#circle-people section + section { border-top: 1px solid var(--rule); margin-top: 16px; padding-top: 16px; }
+#circle-people section { display: grid; gap: 8px; }
+#circle-people .plain { padding-inline: 0; justify-content: start; }
+@container (min-width: 52rem) {
+  .circle-columns { grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr); gap: 32px; }
+  #circle-discussion { border: 0; border-left: 1px solid var(--edge); padding: 0 0 0 24px; }
+}

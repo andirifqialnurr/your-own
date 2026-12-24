@@ -22,10 +22,12 @@
   <script src="poster.js" defer></script>
   <link rel="stylesheet" href="profile.css">
   <script src="profile.js" defer></script>
+  <link rel="stylesheet" href="circle.css">
+  <script src="circle.js" defer></script>
 </head>
 <body data-loading>
   <header class="lab">
-    <div class="brand"><strong>Your Own</strong><small>P01–08 · Sample data resets on reload</small></div>
+    <div class="brand"><strong>Your Own</strong><small>P01–09 · Sample data resets on reload</small></div>
     <div class="options">
       <label>Palette<select id="palette"><option value="zinc">A · Zinc</option><option value="warm" selected>B · Warm</option></select></label>
       <label>Theme<select id="theme"><option value="system">System</option><option value="light">Light</option><option value="dark">Dark</option></select></label>
@@ -37,6 +39,7 @@
     <nav aria-label="Main">
       <button data-page="today" aria-current="page"><i class="today"></i>Today</button>
       <button data-page="progress"><i class="progress"></i>Progress</button>
+      <button data-page="circle"><i class="circle" aria-hidden="true"></i>Circle</button>
       <button data-page="you"><i class="you"></i>You</button>
     </nav>
     <main tabindex="-1">
@@ -89,6 +92,37 @@
         </div>
         <p class="sr-only" id="notice" role="status"></p>
       </section>
+      <section id="circle" hidden>
+        <p class="date">Sample Circle · 12 October</p>
+        <div class="row heading">
+          <h1>Circle</h1>
+          <div class="actions"><button id="find-people">Find sample people</button><button id="circle-notifications">Notifications</button></div>
+        </div>
+        <p class="circle-intro">Tab-only social preview. No post or report leaves this browser.</p>
+        <div class="circle-tools row">
+          <div class="circle-primary-actions"><button id="circle-compose" class="primary">Choose a poster</button><button id="circle-new" hidden aria-live="polite">Show new posts</button></div>
+          <details id="circle-view-tools">
+            <summary>Viewer preview</summary>
+            <label>Preview my posts as<select id="circle-view"><option value="you">Me</option><option value="follower">Approved follower</option><option value="reader">Other reader</option></select></label>
+          </details>
+        </div>
+        <p id="circle-status" role="status"></p>
+        <div class="circle-columns">
+          <div>
+            <div id="circle-feed"></div>
+            <div id="circle-end"></div>
+          </div>
+          <section id="circle-discussion" hidden aria-labelledby="discussion-title" tabindex="-1"></section>
+        </div>
+        <div class="circle-safety actions"><button id="circle-followers">Sample follower access</button><button id="circle-blocked">Blocked samples</button><button id="circle-reports">Local report receipts</button></div>
+        <details id="circle-tests">
+          <summary>Test sample social states</summary>
+          <p>These controls simulate other participants and failures. They grant no real access. Switching the viewer preview clears discussion drafts.</p>
+          <label>Next operation<select id="circle-outcome"><option value="ok">Succeed in this tab</option><option value="like">Fail next like</option><option value="comment">Fail next comment</option><option value="publish">Fail next publication</option><option value="report">Fail next report</option><option value="page">Fail next page</option></select></label>
+          <div class="actions"><button id="seed-circle">Load a sample following feed</button><button id="new-sample-post">Simulate a new sample post</button><button id="approve-sample-follow">Simulate B approving your request</button><button id="revoke-sample-follow">Simulate B revoking your approval</button></div>
+          <p id="circle-scene-status" role="status"></p>
+        </details>
+      </section>
       <section id="poster-page" hidden>
         <div class="row heading">
           <div><p class="date">Private export · Sample data</p><h1>Progress poster</h1></div>
@@ -125,6 +159,7 @@
               <div class="actions">
                 <button id="save-poster">Save in this tab</button>
                 <button id="export-poster" class="primary">Export files</button>
+                <button id="review-circle">Review for Circle (sample)</button>
               </div>
             </div>
             <details id="poster-render-test">

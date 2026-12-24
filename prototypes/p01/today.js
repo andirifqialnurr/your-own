@@ -18,6 +18,7 @@ if (firstUse) tasks.length = 0;
 const done = new Set();
 const moneyDays = new Map();
 const posterSources = new Map();
+const circlePreview = { identity: () => ({ name: 'Sample reader', username: 'sample_reader', visibility: 'Private', bio: '' }) };
 const posterIds = new WeakMap();
 let nextPosterId = 0;
 function posterId(record) {
@@ -81,6 +82,7 @@ function navigate(id) {
   if (id === 'progress') doc.dispatchEvent(new globalThis.Event('progresschange'));
   if (id === 'poster-page') doc.dispatchEvent(new globalThis.Event('posteropen'));
   if (id === 'you') doc.dispatchEvent(new globalThis.Event('profilechange'));
+  if (id === 'circle') doc.dispatchEvent(new globalThis.Event('circleopen'));
   $('main').focus({ preventScroll: true });
   globalThis.scrollTo(0, 0);
 }

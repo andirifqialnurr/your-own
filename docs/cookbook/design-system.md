@@ -851,6 +851,8 @@ The feed uses finite batches, deliberate Load Older, and a caught-up ending. New
 
 **Walkthrough.** With labeled synthetic posts, open a discussion, receive a newer post, reply and return. Check that the reader stays at the original post. Ask them to finish reading new posts and return to Today without opening older ones. Repeat with a failed page and a revoked notification target. Check both themes, 200% text, keyboard focus and screen-reader announcements across §4.3.
 
+**P09 prototype evidence.** The [local Circle study](../../prototypes/p01/README.md#p09-a-short-visit-to-circle) connects an explicitly reviewed P07 snapshot to a tab-only feed and exercises finite batches, audience projections, reactions, reports and access revocation. Its [validation record](../../prototypes/p01/P09-VALIDATION.md) separates UI behavior from authorization and moderation readiness. The shared client-side fixtures are not private delivery. M00-T09, M12 and M13 remain open; no production social or V1-C capability is enabled.
+
 ### 8.3 Messaging inventory — V1-C / web W3
 
 | Component family | Contract |
