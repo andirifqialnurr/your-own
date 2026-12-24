@@ -15,10 +15,12 @@
   <link rel="stylesheet" href="read.css">
   <link rel="stylesheet" href="intake.css">
   <script src="intake.js" defer></script>
+  <link rel="stylesheet" href="money.css">
+  <script src="money.js" defer></script>
 </head>
 <body>
   <header class="lab">
-    <div class="brand"><strong>Your Own</strong><small>P01–05 · Sample data resets on reload</small></div>
+    <div class="brand"><strong>Your Own</strong><small>P01–06 · Sample data resets on reload</small></div>
     <div class="options">
       <label>Palette<select id="palette"><option value="zinc">A · Zinc</option><option value="warm" selected>B · Warm</option></select></label>
       <label>Theme<select id="theme"><option value="system">System</option><option value="light">Light</option><option value="dark">Dark</option></select></label>
@@ -53,7 +55,10 @@
               <small id="coffee-count"></small>
               <div class="row"><button id="coffee" class="plain">Log coffee</button><button id="open-intake" class="plain">Intake history</button></div>
             </section>
-            <section data-mode="Money" class="row"><div><h2>Money</h2><small id="expense-count"></small></div><button id="expense">Add expense</button></section>
+            <section data-mode="Money">
+              <div class="row"><h2>Money</h2><button id="new-payment">Add transaction</button></div>
+              <small id="money-status"></small>
+            </section>
           </div>
           <div class="stack">
             <section data-mode="Focus">
@@ -69,6 +74,52 @@
           </div>
         </div>
         <p class="sr-only" id="notice" role="status"></p>
+      </section>
+      <section id="money-page" hidden>
+        <div class="row heading">
+          <div><p class="date">Monday, 12 October</p><h1>Money</h1></div>
+          <button id="money-back">Back to Today</button>
+        </div>
+        <div class="ledger-head">
+          <section>
+            <h2>Recorded balance</h2>
+            <strong id="balance"></strong>
+            <p>All accounts · Sample IDR</p>
+            <button id="mask" class="plain">Show amounts</button>
+          </section>
+          <section>
+            <div class="row"><h2>Accounts</h2><button class="plain" id="add-wallet">Add account</button></div>
+            <div id="wallets"></div>
+          </section>
+        </div>
+        <div class="row report-heading">
+          <label>Report month <select id="money-month"></select></label>
+          <button id="add-payment" class="primary">Add transaction</button>
+        </div>
+        <dl id="flows"></dl>
+        <p id="money-notice" role="status"></p>
+        <div class="row"><h2>Transactions</h2><button class="plain" id="filters">Filter</button></div>
+        <p id="filter-text"></p>
+        <div class="ledger-body">
+          <div id="ledger"></div>
+          <article id="payment" tabindex="-1" aria-label="Transaction details" hidden></article>
+        </div>
+        <div class="ledger-foot">
+          <section>
+            <div class="row"><h2>Monthly plan</h2><button class="plain" id="edit-plan">Plan month</button></div>
+            <div id="allocations"></div>
+          </section>
+          <section>
+            <div class="row"><h2>Savings goals</h2><button class="plain" id="add-goal">Add goal</button></div>
+            <p>Contributions track progress. They don’t reserve funds or change account balances.</p>
+            <div id="goals-list"></div>
+          </section>
+        </div>
+        <details id="money-simulation">
+          <summary>Test a sample transaction</summary>
+          <label>Next save <select id="payment-result"><option>Save in preview</option><option>Fail once</option><option>No sync reply</option></select></label>
+          <p>Simulated results only. No account is connected.</p>
+        </details>
       </section>
       <section id="intake-page" hidden>
         <div class="row heading">

@@ -1,4 +1,4 @@
-# P01–05: Today, Progress, Focus, Read and Intake
+# P01–06: Today, Progress, Focus, Read, Intake and Money
 
 Open [index.html](index.html) from the checkout in a recent Chromium browser. No server or installation is needed. Use sample values only. Reload to discard changes. The timer is a foreground interaction study, not a background alarm.
 
@@ -6,7 +6,7 @@ Compare A (Zinc) and B (Warm Neutral) at the same width and theme. Change the pa
 
 1. Log 250 mL, then edit that entry to 300 mL. The total should move from 700 to 950 to 1,000 mL.
 2. Start Focus. Visit Progress and return. Pause, resume or finish early. Completing a task is independent of the clock.
-3. Add a sample expense. Reveal it through Modes > Money, close the dialog and reopen it. Amounts should be hidden again.
+3. Choose Add transaction and enter a sample expense. Reveal it through Modes > Money > Show amounts. Return to Today and reopen Money. Amounts should be hidden again.
 4. In You, leave only Read visible after finishing the session. Update the page. Restore the other modes and check that their entries remain.
 5. Switch themes and resize. Check keyboard focus, dialog dismissal with Escape and legibility of the seven-day strip. Its strokes illustrate sample activity, not production contribution rules.
 
@@ -53,6 +53,18 @@ Open Modes > Intake or Today > Intake history. The sample day starts with 700 mL
 4. Open Test a sample save and choose Fail once. Retry the same entry without changing the amount. Try No sync reply, then Simulate sync. Neither action should duplicate the entry. Water reminders only preview times within a single day. Pause or turn off the preview without changing records.
 
 Local Chromium checks covered correction, deletion, day changes, coffee-only activity, target dates, ten unit round trips, simulated failures and retries, a running Focus timer, reminder controls and a water draft across the 48 P01 display combinations. The [Intake study](../../docs/cookbook/design-system.md#721-today-and-intake-study) uses in-memory records. No real notifications, offline storage, remote sync, conflicting devices or native accessibility checks are included.
+
+## P06: Money records and plans
+
+Open Modes > Money. Use only synthetic data. This [Money study](../../docs/cookbook/design-system.md#724-money-records-and-plans) starts after setup with two sample accounts and whole rupiah (IDR, zero decimal places). Amount fields accept digits without separators. The preview uses `BigInt` for ledger arithmetic. It neither selects a production default currency nor connects to a bank.
+
+1. Reveal amounts. Start with Cash Rp500,000 and Bank Rp1,000,000. Transfer Rp200,000 from Bank to Cash. Expect Cash Rp700,000 and Bank Rp800,000, with combined balances still Rp1,500,000 and zero income and expenses. Edit or delete the transfer from either account’s filtered history. Both views should change together.
+2. Select an account to rename, archive or adjust it. Opening balances and adjustments stay out of income and expenses. Archived balances remain in the total. Keep at least one active account. An expense above the recorded balance needs a second confirmation.
+3. Choose a report month. Filters affect the transaction list, not monthly totals. Save a plan with an income reference, expense budgets and planned savings. Copy it to the next month, then confirm the new draft. Only Mark as reviewed adds a plan activity to Progress on the sample day.
+4. Add a savings goal. Record a contribution and check that the account total stays unchanged. Edit the contribution or record a withdrawal. The dated history must never go below zero. Savings are not reserved funds.
+5. Under Test a sample transaction, choose Fail once or No sync reply. With the latter, check the pending transfer in both accounts. Simulate retry clears the status without adding another row. This does not exercise real storage or networking.
+
+Local Chromium smoke checks covered the transfer example, corrections, filtering, account adjustments and archiving, an over-balance warning, plan copy and review, goal history, a large integer beyond JavaScript’s safe Number range, failed saves and retries. The 48 P01 display combinations were checked for horizontal overflow and preservation of a masked overview with an open transaction draft. Masking is a display preference, not encryption. It does not hide what you type in the editor or redact names. Device, screen-reader, multi-device conflict and production accounting validation remain open.
 
 ## Assets
 

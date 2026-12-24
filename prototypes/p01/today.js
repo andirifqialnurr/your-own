@@ -11,7 +11,7 @@ const tasks = [
   { title: 'Return library books', label: 'Personal', due: '2026-10-11', today: true },
 ];
 const done = new Set();
-const expenses = [];
+const moneyDays = new Map();
 const readingDays = new Map();
 const sampleToday = '2026-10-12';
 let completed = 0;
@@ -38,33 +38,6 @@ function show(title, ...children) {
   $('#close').focus();
 }
 
-function edit(title, label, value, commit, min = 1) {
-  const field = element('label', label);
-  const input = element('input', '');
-  input.required = true;
-  if (typeof value === 'number') {
-    input.type = 'number';
-    input.min = min;
-    input.max = 999999999;
-  } else {
-    input.maxLength = 120;
-    input.pattern = '.*\\S.*';
-  }
-  input.value = value;
-  field.append(input);
-  const save = element('button', 'Save sample');
-  save.className = 'primary';
-  show(title, field, save);
-  $('form').onsubmit = event => {
-    event.preventDefault();
-    const message = commit(input.type === 'number' ? input.valueAsNumber : input.value.trim());
-    dialog.close();
-    render(message);
-  };
-  input.focus();
-  input.select();
-}
-
 function checkbox(text, checked, change) {
   const label = element('label', '');
   const input = element('input', '');
@@ -78,6 +51,7 @@ function checkbox(text, checked, change) {
 function navigate(id) {
   dialog.close();
   const focusPage = id === 'focus-page';
+  const moneyChanged = id === 'money-page' || !$('#money-page').hidden;
   for (const view of doc.querySelectorAll('main > section')) view.hidden = view.id !== id;
   (focusPage ? $('#workspace') : $('#today .stack')).prepend($('#timer'));
   for (const button of doc.querySelectorAll('[data-page]')) {
@@ -85,6 +59,7 @@ function navigate(id) {
     if (current || (id.endsWith('-page') && button.dataset.page === 'today')) button.setAttribute('aria-current', 'page');
     else button.removeAttribute('aria-current');
   }
+  if (moneyChanged) doc.dispatchEvent(new globalThis.Event('moneychange'));
   if (id === 'progress') doc.dispatchEvent(new globalThis.Event('progresschange'));
   $('main').focus({ preventScroll: true });
   globalThis.scrollTo(0, 0);
@@ -94,11 +69,11 @@ const sampleWeek = {
   Focus: [true, true, false, true, false, true],
   Read: Array(6).fill(false),
   Intake: Array(6).fill(false),
-  Money: [false, false, true, false, true, false],
+  Money: Array(6).fill(false),
 };
 
 function renderWeek() {
-  const active = { Focus: done.size > 0 || completed > 0, Read: readingDays.has(sampleToday), Intake: intakeDays.has(sampleToday), Money: expenses.length > 0 };
+  const active = { Focus: done.size > 0 || completed > 0, Read: readingDays.has(sampleToday), Intake: intakeDays.has(sampleToday), Money: moneyDays.has(sampleToday) };
   const chart = $('#marks');
   chart.replaceChildren(element('span', ''));
   for (let day = 6; day <= 12; day++) chart.append(element('span', day));
@@ -119,37 +94,16 @@ function render(message = '') {
   if (!$('#progress').hidden) doc.dispatchEvent(new globalThis.Event('progresschange'));
   for (const section of doc.querySelectorAll('[data-mode]')) section.hidden = !visible.has(section.dataset.mode);
   $('#modes').textContent = visible.size ? 'Modes' : 'Choose modes';
-  $('#expense-count').textContent = expenses.length ? `Expenses: ${expenses.length}` : '';
+  $('#money-status').textContent = moneyDays.get(sampleToday) || '';
   renderWeek();
   $('#notice').textContent = message;
   doc.dispatchEvent(new globalThis.Event('focuschange'));
 }
 
-$('#expense').onclick = () => edit('Sample expense only', 'Sample amount (IDR, whole rupiah)', 10000, amount => {
-  expenses.push(amount);
-  return `Sample expenses: ${expenses.length}. Amounts hidden.`;
-});
-
-function overview(mode) {
-  if (mode !== 'Money') return navigate(`${mode.toLowerCase()}-page`);
-  const items = [element('p', `Expenses: ${expenses.length} · Amounts hidden`)];
-  if (expenses.length) {
-    const details = element('p', '');
-    details.hidden = true;
-    const reveal = action('Show sample amounts', () => {
-      details.hidden = !details.hidden;
-      details.textContent = details.hidden ? '' : `IDR: ${expenses.join(', ')}`;
-      reveal.textContent = details.hidden ? 'Show sample amounts' : 'Hide amounts';
-    });
-    items.push(reveal, details);
-  }
-  items.push(action('Back to Today', () => dialog.close()));
-  show(mode, ...items);
-}
 $('#modes').onclick = () => {
   if (!visible.size) return navigate('you');
   const list = modes.filter(mode => visible.has(mode)).map(mode => {
-    const button = action(mode, () => overview(mode));
+    const button = action(mode, () => navigate(`${mode.toLowerCase()}-page`));
     const icon = element('i', '');
     icon.className = mode.toLowerCase();
     button.prepend(icon);

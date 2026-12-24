@@ -1,4 +1,4 @@
-/* global $, doc, modes, element, action, navigate, sampleWeek, done, completed, sessions, readingDays, intakeDays, expenses */
+/* global $, doc, modes, element, action, navigate, sampleWeek, done, completed, sessions, readingDays, intakeDays, moneyDays */
 'use strict';
 
 const period = $('#period');
@@ -26,16 +26,16 @@ function records(day) {
     Focus: (completed || done.size) && `${Math.floor(completed / 60)} min ${completed % 60} s · Sessions: ${sessions} · Tasks done: ${done.size}`,
     Read: reading,
     Intake: drinks,
-    Money: expenses.length && `Expenses: ${expenses.length} · Amounts hidden`,
+    Money: moneyDays.get(key),
   };
   const examples = {
     Focus: '25 min · Sessions: 1 · Tasks done: 0',
-    Money: 'Expense · Amount hidden',
   };
   const pattern = [0, 3, 12, 5, 7, 15, 4, 6, 9, 2, 14, 0, 13, 1, 8, 11, 7];
   return Object.fromEntries(modes.map((name, index) => {
     if (name === 'Read') return [name, reading];
     if (name === 'Intake') return [name, drinks];
+    if (name === 'Money') return [name, moneyDays.get(key)];
     const active = day >= today - 6 ? sampleWeek[name][day - today + 6] : pattern[day % pattern.length] & (1 << index);
     return [name, active && examples[name]];
   }));
