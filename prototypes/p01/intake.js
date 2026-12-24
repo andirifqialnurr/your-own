@@ -1,4 +1,4 @@
-/* global $, doc, element, action, show, dialog, navigate, render, intakeDays, sampleToday, sampleWeek, date, today, ordinal */
+/* global $, doc, element, action, show, dialog, navigate, render, intakeDays, sampleToday, sampleWeek, date, today, ordinal, posterSources */
 'use strict';
 
 {
@@ -161,7 +161,7 @@
     const button = element('button', submit);
     button.className = 'primary';
     show(title, ...fields.map(input => input.parentElement), button);
-    $('form').onsubmit = event => {
+    $('#dialog-form').onsubmit = event => {
       event.preventDefault();
       save();
     };
@@ -302,5 +302,23 @@
     drawDay();
   };
   unit.onchange = () => refresh();
+  posterSources.set('Intake', ({ start, end }) => {
+    const rows = entries.filter(entry => entry.key >= start && entry.key <= end);
+    const totals = { water: 0, cups: 0, shots: 0 };
+    const days = new Map();
+    for (const entry of rows) {
+      totals[entry.kind] += entry.amount;
+      if (!days.has(entry.key)) days.set(entry.key, new Set());
+      days.get(entry.key).add(entry.kind);
+    }
+    return {
+      fields: [
+        { id: 'water', label: 'Water recorded', value: volume(totals.water), default: true },
+        { id: 'cups', label: 'Coffee cups', value: String(totals.cups) },
+        { id: 'shots', label: 'Espresso shots', value: String(totals.shots) },
+      ],
+      days: [...days].map(([day, ids]) => ({ day, fields: [...ids] })), entries: [],
+    };
+  });
   refresh();
 }

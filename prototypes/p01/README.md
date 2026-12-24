@@ -1,4 +1,4 @@
-# P01–06: Today, Progress, Focus, Read, Intake and Money
+# P01–07: Personal journal prototype
 
 Open [index.html](index.html) from the checkout in a recent Chromium browser. No server or installation is needed. Use sample values only. Reload to discard changes. The timer is a foreground interaction study, not a background alarm.
 
@@ -65,6 +65,26 @@ Open Modes > Money. Use only synthetic data. This [Money study](../../docs/cookb
 5. Under Test a sample transaction, choose Fail once or No sync reply. With the latter, check the pending transfer in both accounts. Simulate retry clears the status without adding another row. This does not exercise real storage or networking.
 
 Local Chromium smoke checks covered the transfer example, corrections, filtering, account adjustments and archiving, an over-balance warning, plan copy and review, goal history, a large integer beyond JavaScript’s safe Number range, failed saves and retries. The 48 P01 display combinations were checked for horizontal overflow and preservation of a masked overview with an open transaction draft. Masking is a display preference, not encryption. It does not hide what you type in the editor or redact names. Device, screen-reader, multi-device conflict and production accounting validation remain open.
+
+## P07: Private progress posters
+
+Open Progress > Create recap. Nothing here publishes a post. [The poster study](../../docs/cookbook/design-system.md#811-choosing-what-goes-on-a-poster) remains a proposal, not an approved template catalog or M08 implementation.
+
+- **Single entry:** choose an existing Focus session/task, reading update/finished book, or savings progress. Task titles and goal names start omitted. Private notes and source Money amounts are not offered.
+- **Period recap:** choose a day, week or month and up to six fields. Start with the Read group to use the existing sample page history. Dates of activity enter the snapshot only when explicitly enabled for a weekly recap. Money offers logging-day counts, not account totals.
+- **Monthly plan:** first save a plan in Money. Select categories and choose whether percentages use all planned allocations or the selected subset. Planned savings remain separate from expense budgets. Percentages round down to one decimal place.
+
+Choose the author label, optional reflection, poster palette and Light/Dark variant. Prepare preview creates one selected-field snapshot, a PNG and matching accessible text. Changing a selected field or its source invalidates the current preview; saved snapshots stay unchanged. App themes and viewport changes do not recolor or resize the chosen export. Overflow gets an error rather than clipped text.
+
+Save in this tab retains up to six snapshots until reload. Export files opens an external-copy warning followed by separate PNG, text and selected-snapshot JSON download links. The candidate export size is 1080×1350, independent of viewport and DPR. It is not a final product dimension. This browser study does not validate native sharing, protected local storage, server authorization or publication.
+
+Run the repeatable browser check with an already-installed Chromium headless executable:
+
+```bash
+node prototypes/p01/tests/poster-smoke.mjs "/path/to/chrome-headless-shell"
+```
+
+No browser or package is installed. The test writes sample downloads, screenshots and diagnostics to its own temporary folder. See [P07 validation and Delivery Gate](P07-VALIDATION.md) for the tested controls, privacy comparisons, environment, earlier harness failures and remaining limits.
 
 ## Assets
 

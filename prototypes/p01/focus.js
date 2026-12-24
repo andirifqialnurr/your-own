@@ -1,4 +1,4 @@
-/* global $, doc, element, checkbox, action, show, dialog, render, navigate, visible, tasks, done, completed:writable, sessions:writable */
+/* global $, doc, element, checkbox, action, show, dialog, render, navigate, visible, tasks, done, completed:writable, sessions:writable, posterSources, posterId, sampleToday */
 'use strict';
 
 {
@@ -38,7 +38,7 @@
     const button = element('button', submit);
     button.className = 'primary';
     show(title, ...inputs.map(input => input.parentElement), button);
-    $('form').onsubmit = event => {
+    $('#dialog-form').onsubmit = event => {
       event.preventDefault();
       dialog.close();
       save();
@@ -291,5 +291,34 @@
   $('#back-today').onclick = () => navigate('today');
   doc.addEventListener('focuschange', drawTimer);
   globalThis.setInterval(() => { if (current && current.since !== null) tick(); }, 200);
+  posterSources.set('Focus', ({ start, end }) => {
+    const inPeriod = start <= sampleToday && sampleToday <= end;
+    const fields = [
+      { id: 'time', label: 'Focused time', value: duration(completed), default: true },
+      { id: 'sessions', label: 'Completed sessions', value: String(sessions) },
+      { id: 'tasks', label: 'Completed tasks', value: String(done.size) },
+    ];
+    const entries = history.map(entry => ({
+      id: posterId(entry), label: `${entry.kind} · ${duration(entry.seconds)} · ${entry.status}`,
+      day: sampleToday, heading: 'Focus session',
+      fields: [
+        { id: 'time', label: 'Focused time', value: duration(entry.seconds), default: true },
+        { id: 'status', label: 'Session', value: entry.status, default: true },
+        ...(entry.task ? [{ id: 'title', label: 'Task title', value: entry.task.title }] : []),
+      ],
+    }));
+    for (const task of done) entries.push({
+      id: `task-${posterId(task)}`, label: 'Completed task', day: sampleToday, heading: 'Task completed',
+      fields: [
+        { id: 'tasks', label: 'Completed tasks', value: '1', default: true },
+        { id: 'title', label: 'Task title', value: task.title },
+      ],
+    });
+    return {
+      fields: fields.map(field => ({ ...field, value: inPeriod ? field.value : field.id === 'time' ? '0 min 0 s' : '0' })),
+      days: inPeriod ? [{ day: sampleToday, fields: [...(completed ? ['time'] : []), ...(sessions ? ['sessions'] : []), ...(done.size ? ['tasks'] : [])] }] : [],
+      entries,
+    };
+  });
   refresh();
 }

@@ -809,6 +809,8 @@ Keep author attribution and the period visible in each layout. Try the §3.7 dat
 - Export a percentage-only savings milestone. Check that neither the target nor the contribution amount enters the renderer input, image, accessible text or metadata. Repeat for public data and link previews when V1-B exists.
 - At normal feed size, ask a reader to identify the author, period and whether the figures are planned or recorded. At 200% app text, check that preview controls remain reachable without changing the export dimensions. Verify that switching app themes leaves the selected poster variant intact.
 
+**P07 prototype evidence.** The [HTML study](../../prototypes/p01/README.md#p07-private-progress-posters) now exercises these three compositions with selected in-memory sources, explicit poster variants, accessible text and private PNG/text/JSON downloads. See its [validation record](../../prototypes/p01/P07-VALIDATION.md). Candidate dimensions and version tags are local fixture choices, not approved production templates. M00-T09 and M08-T04–T07 remain unchecked; native export, persistence and publication are not implemented by this study.
+
 ### 8.2 Publishing and social inventory
 
 | Component family / release | Contract |

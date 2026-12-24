@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="color-scheme" content="light dark">
-  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; script-src 'self'; font-src 'self'; img-src 'self'; form-action 'none'; base-uri 'none'">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; script-src 'self'; font-src 'self'; img-src 'self' blob:; form-action 'none'; base-uri 'none'">
   <title>Your Own · Personal journal preview</title>
   <link rel="stylesheet" href="style.css">
   <link rel="stylesheet" href="calendar.css">
@@ -17,10 +17,13 @@
   <script src="intake.js" defer></script>
   <link rel="stylesheet" href="money.css">
   <script src="money.js" defer></script>
+  <link rel="stylesheet" href="poster.css">
+  <script src="poster-render.js" defer></script>
+  <script src="poster.js" defer></script>
 </head>
 <body>
   <header class="lab">
-    <div class="brand"><strong>Your Own</strong><small>P01–06 · Sample data resets on reload</small></div>
+    <div class="brand"><strong>Your Own</strong><small>P01–07 · Sample data resets on reload</small></div>
     <div class="options">
       <label>Palette<select id="palette"><option value="zinc">A · Zinc</option><option value="warm" selected>B · Warm</option></select></label>
       <label>Theme<select id="theme"><option value="system">System</option><option value="light">Light</option><option value="dark">Dark</option></select></label>
@@ -74,6 +77,53 @@
           </div>
         </div>
         <p class="sr-only" id="notice" role="status"></p>
+      </section>
+      <section id="poster-page" hidden>
+        <div class="row heading">
+          <div><p class="date">Private export · Sample data</p><h1>Progress poster</h1></div>
+          <button id="poster-back">Back to Progress</button>
+        </div>
+        <p class="poster-intro">Choose what leaves your journal. Nothing here publishes to Circle.</p>
+        <div class="poster-workspace">
+          <form id="poster-form">
+            <label>Composition<select id="poster-kind"><option value="recap">Period recap</option><option value="entry">Single entry</option><option value="plan">Monthly plan</option></select></label>
+            <div class="poster-period">
+              <label id="poster-period-label">Period<select id="poster-period"><option value="day">Day</option><option value="week" selected>Week</option><option value="month">Month</option></select></label>
+              <label id="poster-date-label">Week ending<input id="poster-date" type="date" min="2026-01-01" max="2026-10-12" value="2026-10-12" required></label>
+            </div>
+            <fieldset id="poster-selection"><legend>Included fields (up to six)</legend><div id="poster-options"></div></fieldset>
+            <label id="poster-graphic-label"><input id="poster-graphic" type="checkbox">Include dates of activity</label>
+            <label id="poster-basis-label" hidden>Percentages are a share of<select id="poster-basis"><option value="all">All planned allocations</option><option value="selected">Selected allocations only</option></select></label>
+            <label>Author label<input id="poster-author" value="Sample author" maxlength="40" required pattern=".*\S.*"></label>
+            <label>Reflection (optional)<textarea id="poster-reflection" rows="3" maxlength="120"></textarea></label>
+            <div class="poster-period">
+              <label>Poster palette<select id="poster-palette"><option value="warm">Warm Neutral</option><option value="zinc">Zinc</option></select></label>
+              <label>Poster variant<select id="poster-theme"><option value="light">Light</option><option value="dark">Dark</option></select></label>
+            </div>
+            <p>Exact Money amounts, account details and private notes are never included in this study.</p>
+            <button class="primary" id="prepare-poster" type="submit">Prepare preview</button>
+          </form>
+          <section class="poster-review" aria-labelledby="poster-preview-heading">
+            <h2 id="poster-preview-heading" tabindex="-1">Preview</h2>
+            <p id="poster-status" role="status">Choose fields, then prepare a preview.</p>
+            <div id="poster-preview"></div>
+            <div id="poster-review" hidden>
+              <h3>Accessible text</h3>
+              <p id="poster-text"></p>
+              <p>Draft template v1 · 1080 × 1350 pixels · Selected fields only</p>
+              <div class="actions">
+                <button id="save-poster">Save in this tab</button>
+                <button id="export-poster" class="primary">Export files</button>
+              </div>
+            </div>
+            <details id="poster-render-test">
+              <summary>Test a preview failure</summary>
+              <label><input id="poster-fail" type="checkbox">Fail the next preview</label>
+              <p>This tests retry without deleting your selection.</p>
+            </details>
+          </section>
+        </div>
+        <section id="poster-saved" hidden><h2>Saved in this tab</h2><p>Reloading clears these snapshots. Download files to keep a copy.</p><div id="poster-snapshots"></div></section>
       </section>
       <section id="money-page" hidden>
         <div class="row heading">
@@ -219,7 +269,7 @@
       </section>
       <section id="progress" hidden>
         <p class="date">Today · 12 October 2026</p>
-        <h1>Progress</h1>
+        <div class="row"><h1>Progress</h1><button id="create-poster">Create recap</button></div>
         <div class="options filters">
           <label>Period<select id="period"><option>Week</option><option selected>Month</option><option>Year</option></select></label>
           <label>Mode<select id="filter"><option>All modes</option><option>Focus</option><option>Read</option><option>Intake</option><option>Money</option></select></label>
@@ -245,7 +295,7 @@
     </main>
   </div>
   <dialog aria-labelledby="title">
-    <form>
+    <form id="dialog-form">
       <div class="row"><h2 id="title"></h2><button type="button" id="close" class="plain">Close</button></div>
       <div id="content"></div>
     </form>

@@ -1,0 +1,44 @@
+#poster-page { max-width: 960px; container-type: inline-size; }
+.poster-intro { margin: -8px 0 24px; max-width: 60ch; font-size: 1rem; }
+.poster-workspace { display: grid; gap: 32px; align-items: start; }
+#poster-form { display: grid; gap: 16px; }
+#poster-form > label, .poster-period label { display: grid; gap: 6px; }
+#poster-form label:has(input[type=checkbox]) { display: flex; align-items: center; gap: 12px; }
+#poster-form textarea { font: inherit; color: var(--ink); background: var(--panel); border: 1px solid var(--edge); border-radius: 14px; padding: 12px; resize: vertical; min-height: 6rem; width: 100%; }
+.poster-period { display: flex; flex-wrap: wrap; gap: 12px; }
+.poster-period label { flex: 1 1 10rem; }
+#poster-selection, #poster-options fieldset { border: 0; padding: 0; margin: 0; }
+#poster-selection > legend { padding: 0; font-size: 1.25rem; font-weight: 600; margin-block: 8px 12px; }
+#poster-options { display: grid; gap: 16px; }
+#poster-options legend { padding: 0; font-weight: 600; }
+#poster-options label { margin-top: 0; }
+#poster-options > label { display: grid; gap: 6px; }
+#poster-options details { border-top: 1px solid var(--rule); }
+#poster-options summary { cursor: pointer; min-height: 48px; padding-block: 12px; font-weight: 500; }
+#poster-options details fieldset { padding-bottom: 8px; }
+#poster-preview-heading { scroll-margin-top: 16px; }
+.poster-review { border-top: 1px solid var(--edge); padding-top: 16px; }
+#poster-preview { margin-top: 16px; }
+#poster-preview img, #content img { width: 100%; height: auto; aspect-ratio: 4 / 5; display: block; border: 1px solid var(--edge); }
+#poster-status { margin-top: 8px; font-size: 1rem; color: var(--ink); }
+#poster-text { white-space: pre-line; color: var(--ink); font-size: 1rem; margin-block: 8px 16px; }
+#poster-render-test { margin-top: 24px; border-top: 1px solid var(--rule); }
+#poster-render-test summary { padding-block: 12px; cursor: pointer; min-height: 48px; }
+#poster-render-test summary:hover, #poster-options summary:hover { text-decoration: underline; text-underline-offset: 4px; }
+#poster-render-test summary:active, #poster-options summary:active { text-decoration: underline; text-decoration-thickness: 2px; }
+#poster-saved { border-top: 1px solid var(--edge); margin-top: 32px; padding-top: 20px; }
+.saved-poster { border-top: 1px solid var(--rule); margin-top: 16px; padding-block: 16px; display: flex; flex-wrap: wrap; gap: 8px; }
+.saved-poster h3, .saved-poster p { flex-basis: 100%; margin: 0; }
+.poster-downloads { display: grid; gap: 12px; }
+.poster-downloads a { display: flex; align-items: center; min-height: 48px; border: 1px solid var(--edge); border-radius: 14px; padding: 10px 14px; color: var(--ink); background: var(--panel); cursor: pointer; text-underline-offset: 4px; }
+.poster-downloads a:hover { box-shadow: inset 0 0 0 1px currentColor; }
+.poster-downloads a:active { transform: translateY(2px); }
+#poster-preview-heading:focus { outline: 3px solid var(--ink); outline-offset: 4px; }
+@container (min-width: 30rem) {
+  #poster-options:has(details) { grid-template-columns: 1fr 1fr; gap: 8px 24px; }
+}
+@container (min-width: 48rem) {
+  .poster-workspace { grid-template-columns: 1fr 1.15fr; gap: 40px; }
+  #poster-options:has(details) { grid-template-columns: 1fr; }
+  .poster-review { border: 0; padding-top: 0; }
+}

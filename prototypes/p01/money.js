@@ -1,4 +1,4 @@
-/* global $, doc, element, action, show, dialog, navigate, render, sampleToday, sampleWeek, moneyDays, date, today */
+/* global $, doc, element, action, show, dialog, navigate, render, sampleToday, sampleWeek, moneyDays, date, today, posterSources, posterId */
 'use strict';
 
 {
@@ -92,7 +92,7 @@
     show(heading, ...fields.map(input => input.parentElement), warning, primary);
     const clear = () => { warning.hidden = true; primary.textContent = primary.dataset.label || submit; };
     for (const input of fields) input.oninput = clear;
-    $('form').onsubmit = event => {
+    $('#dialog-form').onsubmit = event => {
       event.preventDefault();
       const error = save(!warning.hidden && primary.textContent === 'Save expense');
       if (!error) return;
@@ -454,6 +454,43 @@
     masked = true;
     $('#money-notice').textContent = '';
     draw();
+  });
+  posterSources.set('Money', ({ start, end, planId, allocations = [], basis = 'all' }) => {
+    const days = [...moneyDays.keys()].filter(day => day >= start && day <= end);
+    const entries = goals.filter(goal => goal.rows.length).map(goal => {
+      const tenths = sum(goal.rows) * 1000n / goal.target;
+      return {
+        id: posterId(goal), label: goal.name, heading: 'Savings progress', day: goal.rows.at(-1).day,
+        fields: [
+          { id: 'percent', label: 'Of savings target', value: `${tenths / 10n}.${tenths % 10n}%`, default: true },
+          { id: 'name', label: 'Goal name', value: goal.name },
+        ],
+      };
+    });
+    const catalogs = [...plans].map(([id, plan]) => ({
+      id, label: `${id} · Planned allocations`,
+      categories: [...plan.limits].map(([name]) => ({ id: `expense:${name}`, label: name })),
+    }));
+    for (const plan of catalogs) plan.categories.push({ id: 'savings', label: 'Planned savings' });
+    const source = plans.get(planId);
+    let plan;
+    if (source) {
+      const values = [...source.limits].map(([name, value]) => ({ id: `expense:${name}`, label: name, value }));
+      values.push({ id: 'savings', label: 'Planned savings', value: source.savings });
+      const selected = values.filter(row => allocations.includes(row.id));
+      const denominator = sum(basis === 'all' ? values : selected);
+      plan = {
+        ready: denominator > 0n,
+        fields: selected.map(row => {
+          const tenths = denominator ? row.value * 1000n / denominator : 0n;
+          return { id: row.id, label: row.label, value: `${tenths / 10n}.${tenths % 10n}%` };
+        }),
+      };
+    }
+    return {
+      fields: [{ id: 'days', label: 'Money logging days', value: String(days.length), default: true }],
+      days: days.map(day => ({ day, fields: ['days'] })), entries, plans: catalogs, plan,
+    };
   });
   refresh();
 }

@@ -1,4 +1,4 @@
-/* global $, doc, element, action, show, dialog, navigate, render, readingDays, sampleToday, sampleWeek, date, today */
+/* global $, doc, element, action, show, dialog, navigate, render, readingDays, sampleToday, sampleWeek, date, today, posterSources, posterId */
 'use strict';
 
 {
@@ -68,7 +68,7 @@
     const button = element('button', submit);
     button.className = 'primary';
     show(title, ...fields.map(input => input.parentElement), button);
-    $('form').onsubmit = event => {
+    $('#dialog-form').onsubmit = event => {
       event.preventDefault();
       save();
     };
@@ -283,5 +283,54 @@
   $('#read-back').onclick = () => navigate('today');
   $('#add-book').onclick = () => bookForm();
   shelf.onchange = drawShelf;
+  posterSources.set('Read', ({ start, end }) => {
+    const days = new Map();
+    const entries = [];
+    const include = (day, id) => {
+      if (day < start || day > end) return;
+      if (!days.has(day)) days.set(day, new Set());
+      days.get(day).add(id);
+    };
+    let pages = 0;
+    let finished = 0;
+    for (const item of books) {
+      let prior = 0;
+      for (const entry of item.entries) {
+        const delta = entry.page - prior;
+        prior = entry.page;
+        if (delta <= 0) continue;
+        include(entry.day, 'pages');
+        if (entry.day >= start && entry.day <= end) pages += delta;
+        entries.push({
+          id: posterId(entry), label: `${item.title} · ${displayDate(entry.day)} · +${delta} pages`,
+          day: entry.day, heading: 'Reading update',
+          fields: [
+            { id: 'pages', label: 'Pages advanced', value: String(delta), default: true },
+            { id: 'book', label: 'Book title', value: item.title, default: true },
+            { id: 'position', label: 'Current page', value: String(entry.page) },
+          ],
+        });
+      }
+      if (item.finished) {
+        include(item.finished, 'finished');
+        if (item.finished >= start && item.finished <= end) finished++;
+        entries.push({
+          id: `finish-${posterId(item)}`, label: `${item.title} · Finished`, day: item.finished, heading: 'Book finished',
+          fields: [
+            { id: 'finished', label: 'Books finished', value: '1', default: true },
+            { id: 'book', label: 'Book title', value: item.title, default: true },
+          ],
+        });
+      }
+    }
+    return {
+      fields: [
+        { id: 'pages', label: 'Pages advanced', value: String(pages), default: true },
+        { id: 'finished', label: 'Books finished', value: String(finished) },
+        { id: 'days', label: 'Reading days', value: String(days.size) },
+      ],
+      days: [...days].map(([day, ids]) => ({ day, fields: [...ids, 'days'] })), entries,
+    };
+  });
   refresh();
 }

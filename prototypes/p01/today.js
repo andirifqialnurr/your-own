@@ -12,6 +12,13 @@ const tasks = [
 ];
 const done = new Set();
 const moneyDays = new Map();
+const posterSources = new Map();
+const posterIds = new WeakMap();
+let nextPosterId = 0;
+function posterId(record) {
+  if (!posterIds.has(record)) posterIds.set(record, String(++nextPosterId));
+  return posterIds.get(record);
+}
 const readingDays = new Map();
 const sampleToday = '2026-10-12';
 let completed = 0;
@@ -31,7 +38,7 @@ function action(text, click) {
 }
 
 function show(title, ...children) {
-  $('form').onsubmit = event => event.preventDefault();
+  $('#dialog-form').onsubmit = event => event.preventDefault();
   $('#title').textContent = title;
   $('#content').replaceChildren(...children);
   if (!dialog.open) dialog.showModal();
@@ -56,11 +63,13 @@ function navigate(id) {
   (focusPage ? $('#workspace') : $('#today .stack')).prepend($('#timer'));
   for (const button of doc.querySelectorAll('[data-page]')) {
     const current = button.dataset.page === id;
-    if (current || (id.endsWith('-page') && button.dataset.page === 'today')) button.setAttribute('aria-current', 'page');
+    const parent = id === 'poster-page' ? 'progress' : 'today';
+    if (current || (id.endsWith('-page') && button.dataset.page === parent)) button.setAttribute('aria-current', 'page');
     else button.removeAttribute('aria-current');
   }
   if (moneyChanged) doc.dispatchEvent(new globalThis.Event('moneychange'));
   if (id === 'progress') doc.dispatchEvent(new globalThis.Event('progresschange'));
+  if (id === 'poster-page') doc.dispatchEvent(new globalThis.Event('posteropen'));
   $('main').focus({ preventScroll: true });
   globalThis.scrollTo(0, 0);
 }
@@ -98,6 +107,7 @@ function render(message = '') {
   renderWeek();
   $('#notice').textContent = message;
   doc.dispatchEvent(new globalThis.Event('focuschange'));
+  doc.dispatchEvent(new globalThis.Event('posterchange'));
 }
 
 $('#modes').onclick = () => {
