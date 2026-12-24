@@ -1,4 +1,4 @@
-# P01–07: Personal journal prototype
+# P01–08: Personal journal prototype
 
 Open [index.html](index.html) from the checkout in a recent Chromium browser. No server or installation is needed. Use sample values only. Reload to discard changes. The timer is a foreground interaction study, not a background alarm.
 
@@ -10,7 +10,7 @@ Compare A (Zinc) and B (Warm Neutral) at the same width and theme. Change the pa
 4. In You, leave only Read visible after finishing the session. Update the page. Restore the other modes and check that their entries remain.
 5. Switch themes and resize. Check keyboard focus, dialog dismissal with Escape and legibility of the seven-day strip. Its strokes illustrate sample activity, not production contribution rules.
 
-Local Chromium smoke checks covered horizontal page overflow on all three destinations and the Modes dialog at 320×568, 390×844, 700×900, 900×800, 1250×900 and 844×390, with both palettes, light and dark, and 16px and 32px root text. These checks do not establish screen reader, native text scaling, device, sync or M00-T09 acceptance. You only supports the mode visibility study.
+Local Chromium smoke checks covered horizontal page overflow on all three destinations and the Modes dialog at 320×568, 390×844, 700×900, 900×800, 1250×900 and 844×390, with both palettes, light and dark, and 16px and 32px root text. These checks do not establish screen reader, native text scaling, device, sync or M00-T09 acceptance. You now includes the P08 profile/settings study described below.
 
 ## P02: Reading the calendar
 
@@ -85,6 +85,26 @@ node prototypes/p01/tests/poster-smoke.mjs "/path/to/chrome-headless-shell"
 ```
 
 No browser or package is installed. The test writes sample downloads, screenshots and diagnostics to its own temporary folder. See [P07 validation and Delivery Gate](P07-VALIDATION.md) for the tested controls, privacy comparisons, environment, earlier harness failures and remaining limits.
+
+## P08: Profile and first use
+
+Open You for the existing sample profile. Edit its name, username, visibility or optional bio. Profile preview includes only the profile fields, and omits the bio until you explicitly include it. It never contains journal records. Appearance mirrors the header theme control. Water units change the Intake display without rewriting quantities. The timezone control changes a labeled sample clock; fixed activity dates do not move.
+
+Choose You > Account and data > First-use preview in a new tab for an empty journal. The populated tab stays unchanged. This is a visual simulation, not a second real account or a guest-access implementation.
+
+1. Try the restore-failure preview or sign-in outcomes. Recovery uses a fixed `demo@example.invalid` identity and collects no password. No email or reset request leaves the browser.
+2. Simulate an expired verification link, resend a sample link, then continue. Enter a fictional display name and username. `taken_example` is the deliberately unavailable fixture. The 3–24-character username check is a prototype rule, not a finalized server contract.
+3. Choose Read only, pause setup, then resume. Keep the Private default and open Today without adding friends, goals or granting permissions. The empty bookshelf offers Add book. No old sample books, tasks or Money accounts are seeded into this tab.
+4. Enable Money later. The prototype asks for explicit currency selection before showing it, including access from the poster composer. Only whole-rupiah IDR is implemented. Add an account before the first transaction; the account editor returns to that transaction draft. Monetary records lock the currency.
+5. Review pending sample entries before ending a sample session. Resolve their simulated sync states, then explicitly confirm a reset. This reloads an empty first-use preview and discards only that tab’s records and drafts. It is not real sign-out, account deletion or a retention policy.
+
+All profile/setup preferences are tab-only and reset on reload. Real credential UI, email delivery, session restoration, encrypted storage, personal-data export/deletion, native permissions and social operations remain outside this study. The [design proposal](../../docs/cookbook/design-system.md#63-identity-onboarding-and-settings-compositions) and M02/M00 gates are unchanged.
+
+```bash
+node prototypes/p01/tests/profile-smoke.mjs "/path/to/chrome-headless-shell"
+```
+
+The test uses an already-installed browser, opens two isolated sample tabs and writes its screenshots/diagnostics to a temporary directory. See [P08 validation and Delivery Gate](P08-VALIDATION.md) for the 192 layout cases, interaction record and limits.
 
 ## Assets
 

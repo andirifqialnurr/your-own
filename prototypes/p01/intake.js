@@ -1,4 +1,4 @@
-/* global $, doc, element, action, show, dialog, navigate, render, intakeDays, sampleToday, sampleWeek, date, today, ordinal, posterSources */
+/* global $, doc, element, action, show, dialog, navigate, render, intakeDays, sampleToday, sampleWeek, date, today, ordinal, posterSources, firstUse, pendingChanges */
 'use strict';
 
 {
@@ -9,7 +9,7 @@
   const label = (key, options = { day: 'numeric', month: 'short' }) => new Date(key).toLocaleDateString('en-GB', { timeZone: 'UTC', ...options });
   const entries = [];
   const targets = new Map();
-  let preset = 250000;
+  let preset = firstUse ? 0 : 250000;
   let latest;
 
   // Store sample volumes in whole microlitres. Changing units never rewrites an entry.
@@ -34,6 +34,8 @@
   seed(sampleToday, '10:30', 'water', 200000);
   seed(sampleToday, '12:15', 'water', 250000);
 
+  if (firstUse) entries.length = 0;
+
   function totalsFor(key) {
     const rows = entries.filter(entry => entry.key === key).reverse().sort((a, b) => b.time.localeCompare(a.time));
     const totals = { rows, water: 0, cups: 0, shots: 0 };
@@ -55,6 +57,8 @@
   }
 
   function refresh(message = '') {
+    const pending = entries.filter(entry => entry.pending);
+    pendingChanges.set('Intake', { count: pending.length, day: pending[0]?.key });
     intakeDays.clear();
     for (const key of new Set(entries.map(entry => entry.key))) {
       const totals = totalsFor(key);

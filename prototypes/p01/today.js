@@ -4,12 +4,17 @@ const doc = globalThis.document;
 const $ = selector => doc.querySelector(selector);
 const dialog = $('dialog');
 const modes = ['Focus', 'Read', 'Intake', 'Money'];
-const visible = new Set(modes);
+const firstUse = new globalThis.URL(globalThis.location.href).searchParams.has('first-use');
+let setupComplete = !firstUse;
+const previewPreferences = { currency: firstUse ? '' : 'IDR', moneyLocked: !firstUse };
+const pendingChanges = new Map();
+const visible = new Set(firstUse ? [] : modes);
 const intakeDays = new Map();
 const tasks = [
   { title: 'Review chapter notes', label: 'Study', due: '2026-10-13', today: true },
   { title: 'Return library books', label: 'Personal', due: '2026-10-11', today: true },
 ];
+if (firstUse) tasks.length = 0;
 const done = new Set();
 const moneyDays = new Map();
 const posterSources = new Map();
@@ -56,6 +61,11 @@ function checkbox(text, checked, change) {
 }
 
 function navigate(id) {
+  if (!setupComplete && id !== 'setup-page') return;
+  if (id === 'money-page' && !previewPreferences.currency) {
+    const request = new globalThis.CustomEvent('moneysetuprequest', { cancelable: true });
+    if (!doc.dispatchEvent(request)) return;
+  }
   dialog.close();
   const focusPage = id === 'focus-page';
   const moneyChanged = id === 'money-page' || !$('#money-page').hidden;
@@ -70,12 +80,13 @@ function navigate(id) {
   if (moneyChanged) doc.dispatchEvent(new globalThis.Event('moneychange'));
   if (id === 'progress') doc.dispatchEvent(new globalThis.Event('progresschange'));
   if (id === 'poster-page') doc.dispatchEvent(new globalThis.Event('posteropen'));
+  if (id === 'you') doc.dispatchEvent(new globalThis.Event('profilechange'));
   $('main').focus({ preventScroll: true });
   globalThis.scrollTo(0, 0);
 }
 
 const sampleWeek = {
-  Focus: [true, true, false, true, false, true],
+  Focus: firstUse ? Array(6).fill(false) : [true, true, false, true, false, true],
   Read: Array(6).fill(false),
   Intake: Array(6).fill(false),
   Money: Array(6).fill(false),
@@ -108,6 +119,7 @@ function render(message = '') {
   $('#notice').textContent = message;
   doc.dispatchEvent(new globalThis.Event('focuschange'));
   doc.dispatchEvent(new globalThis.Event('posterchange'));
+  doc.dispatchEvent(new globalThis.Event('profilechange'));
 }
 
 $('#modes').onclick = () => {
@@ -123,16 +135,25 @@ $('#modes').onclick = () => {
 };
 $('#close').onclick = () => dialog.close();
 for (const mode of modes) {
-  $('#choices').append(checkbox(mode, true, checked => {
+  const row = checkbox(mode, visible.has(mode), checked => {
+    const request = new globalThis.CustomEvent('modevisibilitychange', { cancelable: true, detail: { mode, checked } });
+    if (!doc.dispatchEvent(request)) {
+      row.querySelector('input').checked = visible.has(mode);
+      return;
+    }
     if (checked) visible.add(mode);
     else visible.delete(mode);
     render();
-  }));
+  });
+  $('#choices').append(row);
 }
 for (const button of doc.querySelectorAll('[data-page]')) button.onclick = () => navigate(button.dataset.page);
 for (const key of ['theme', 'palette']) {
   const select = $('#' + key);
-  const apply = () => { doc.documentElement.dataset[key] = select.value; };
+  const apply = () => {
+    doc.documentElement.dataset[key] = select.value;
+    doc.dispatchEvent(new globalThis.Event('profilechange'));
+  };
   select.onchange = apply;
   apply();
 }

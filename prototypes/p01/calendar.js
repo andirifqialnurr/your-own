@@ -1,4 +1,4 @@
-/* global $, doc, modes, element, action, navigate, sampleWeek, done, completed, sessions, readingDays, intakeDays, moneyDays */
+/* global $, doc, modes, element, action, navigate, sampleWeek, done, completed, sessions, readingDays, intakeDays, moneyDays, firstUse */
 'use strict';
 
 const period = $('#period');
@@ -28,6 +28,7 @@ function records(day) {
     Intake: drinks,
     Money: moneyDays.get(key),
   };
+  if (firstUse) return { Focus: false, Read: reading, Intake: drinks, Money: moneyDays.get(key) };
   const examples = {
     Focus: '25 min · Sessions: 1 · Tasks done: 0',
   };

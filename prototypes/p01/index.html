@@ -20,15 +20,19 @@
   <link rel="stylesheet" href="poster.css">
   <script src="poster-render.js" defer></script>
   <script src="poster.js" defer></script>
+  <link rel="stylesheet" href="profile.css">
+  <script src="profile.js" defer></script>
 </head>
-<body>
+<body data-loading>
   <header class="lab">
-    <div class="brand"><strong>Your Own</strong><small>P01–07 · Sample data resets on reload</small></div>
+    <div class="brand"><strong>Your Own</strong><small>P01–08 · Sample data resets on reload</small></div>
     <div class="options">
       <label>Palette<select id="palette"><option value="zinc">A · Zinc</option><option value="warm" selected>B · Warm</option></select></label>
       <label>Theme<select id="theme"><option value="system">System</option><option value="light">Light</option><option value="dark">Dark</option></select></label>
     </div>
   </header>
+  <p id="boot-status" role="status">Preparing the sample journal…</p>
+  <noscript>This prototype needs JavaScript to show its sample data.</noscript>
   <div class="shell">
     <nav aria-label="Main">
       <button data-page="today" aria-current="page"><i class="today"></i>Today</button>
@@ -36,6 +40,13 @@
       <button data-page="you"><i class="you"></i>You</button>
     </nav>
     <main tabindex="-1">
+      <section id="setup-page" hidden>
+        <p class="date" id="setup-step">Account flow preview</p>
+        <h1 id="setup-title" tabindex="-1"></h1>
+        <p class="setup-intro" id="setup-intro"></p>
+        <div id="setup-content"></div>
+        <p id="setup-message" role="status"></p>
+      </section>
       <section id="today">
         <div class="row heading">
           <div><p class="date">Monday, 12 October</p><h1>Today</h1></div>
@@ -291,7 +302,43 @@
         </div>
         <details id="dates"><summary>Day list</summary><div id="days"></div></details>
       </section>
-      <section id="you" hidden><h1>You</h1><h2>Show on Today</h2><p>Hiding a mode keeps its entries until reload. A paused or running timer stays accessible.</p><div id="choices"></div></section>
+      <section id="you" hidden>
+        <p class="date">Sample profile · 12 October</p><h1>You</h1>
+        <div class="you-layout">
+          <section id="owner">
+            <h2 id="owner-name"></h2>
+            <p id="owner-username"></p>
+            <p id="owner-visibility"></p>
+            <p id="owner-bio"></p>
+            <div class="actions"><button id="edit-profile">Edit profile</button><button class="plain" id="profile-preview">Profile preview</button></div>
+          </section>
+          <div class="you-settings">
+            <section>
+              <h2>Show on Today</h2>
+              <p>Hiding a mode keeps its history. A running or paused timer stays accessible.</p>
+              <div id="choices"></div>
+            </section>
+            <section>
+              <h2>Appearance and preferences</h2>
+              <label class="preference-row">Appearance<select id="appearance"><option value="system">System</option><option value="light">Light</option><option value="dark">Dark</option></select></label>
+              <label class="preference-row">Water unit<select id="profile-unit"><option>mL</option><option>US fl oz</option></select></label>
+              <button class="setting-row" id="timezone"><span>Timezone preference</span><span id="timezone-value"></span></button>
+              <p id="timezone-example"></p>
+              <button class="setting-row" id="currency"><span>Money currency</span><span id="currency-value"></span></button>
+              <button class="setting-row" id="intake-settings"><span>Water presets and reminders</span><span>Open Intake</span></button>
+              <p>English preview · Preferences and records reset on reload.</p>
+            </section>
+            <section>
+              <h2>Account and data</h2>
+              <a class="lab-link" href="?first-use=1" target="_blank" rel="noopener">First-use preview in a new tab</a>
+              <p id="pending-summary"></p>
+              <button class="setting-row" id="review-pending"><span>Review pending samples</span><span id="pending-count"></span></button>
+              <button id="end-sample">End sample session</button>
+              <p>This resets only this tab. Real sign-out, account export and account deletion need backend integration and are not available here.</p>
+            </section>
+          </div>
+        </div>
+      </section>
     </main>
   </div>
   <dialog aria-labelledby="title">

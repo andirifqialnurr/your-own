@@ -1,4 +1,4 @@
-/* global $, doc, element, action, show, dialog, navigate, render, readingDays, sampleToday, sampleWeek, date, today, posterSources, posterId */
+/* global $, doc, element, action, show, dialog, navigate, render, readingDays, sampleToday, sampleWeek, date, today, posterSources, posterId, firstUse */
 'use strict';
 
 {
@@ -14,6 +14,7 @@
     },
     { title: 'A Room with a View', author: 'E. M. Forster', shelf: 'Want to Read', entries: [] },
   ];
+  if (firstUse) books.length = 0;
   let book = books[0];
   let weekly = 0;
   let yearly = 0;
@@ -66,6 +67,7 @@
 
   function editor(title, fields, submit, save) {
     const button = element('button', submit);
+    button.type = 'submit';
     button.className = 'primary';
     show(title, ...fields.map(input => input.parentElement), button);
     $('#dialog-form').onsubmit = event => {

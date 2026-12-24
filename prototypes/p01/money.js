@@ -1,4 +1,4 @@
-/* global $, doc, element, action, show, dialog, navigate, render, sampleToday, sampleWeek, moneyDays, date, today, posterSources, posterId */
+/* global $, doc, element, action, show, dialog, navigate, render, sampleToday, sampleWeek, moneyDays, date, today, posterSources, posterId, firstUse, previewPreferences, pendingChanges */
 'use strict';
 
 {
@@ -7,6 +7,7 @@
     { name: 'Cash', type: 'Cash', opening: 500000n, since: '2026-01-01' },
     { name: 'Bank', type: 'Bank', opening: 1000000n, since: '2026-01-01' },
   ];
+  if (firstUse) accounts.length = 0;
   const transactions = [];
   const plans = new Map();
   const goals = [];
@@ -85,6 +86,7 @@
 
   function form(heading, fields, submit, save) {
     const primary = element('button', submit);
+    primary.type = 'submit';
     primary.className = 'primary';
     const warning = element('p', '');
     warning.setAttribute('role', 'alert');
@@ -115,6 +117,9 @@
   }
 
   function refresh(message = '') {
+    const pending = transactions.filter(row => row.pending);
+    pendingChanges.set('Money', { count: pending.length });
+    previewPreferences.moneyLocked = !!(accounts.length || transactions.length || plans.size || goals.length);
     dialog.close();
     moneyDays.clear();
     const activity = new Map();
@@ -132,7 +137,7 @@
     render(message);
   }
 
-  function accountForm(account) {
+  function accountForm(account, afterSave) {
     const name = field('Account name', account?.name);
     const type = choice('Account type', ['Cash', 'Bank', 'E-wallet', 'Other'], account?.type);
     const opening = money('Opening balance', 0, false, true);
@@ -144,6 +149,7 @@
       target.type = type.value;
       if (!account) accounts.push(target);
       refresh('Account saved.');
+      if (afterSave) afterSave();
     });
     if (!account) return;
     const content = $('#content');
@@ -171,6 +177,7 @@
   const negativeWarning = 'This expense would leave a negative recorded balance. Edit the amount or save the expense. No bank transaction will occur.';
   function paymentForm(row, adjust) {
     const choices = accounts.filter(a => !a.archived || (row && involves(row, a)));
+    if (!choices.length) return accountForm(undefined, () => paymentForm(row, adjust));
     const kind = choice('Type', adjust || row?.kind === 'Adjustment' ? ['Adjustment'] : types.slice(0, 3), row?.kind);
     const value = money('Amount', row?.value < 0n ? -row.value : row?.value);
     const from = choice('Account', choices, adjust || row?.from || filters.account);
@@ -412,6 +419,7 @@
     $('#balance').textContent = amount(accounts.reduce((total, account) => total + balance(account), 0n));
     const wallets = $('#wallets');
     wallets.replaceChildren();
+    if (!accounts.length) wallets.append(element('p', 'No accounts yet. Add one before recording a transaction.'));
     for (const account of accounts) {
       const control = action('', () => accountForm(account));
       const name = element('span', account.name + (account.archived ? ' (archived)' : ''));
@@ -453,6 +461,14 @@
   doc.addEventListener('moneychange', () => {
     masked = true;
     $('#money-notice').textContent = '';
+    draw();
+  });
+  doc.addEventListener('reviewmoneypending', () => {
+    const pending = transactions.find(row => row.pending);
+    if (!pending) return;
+    month.value = pending.day.slice(0, 7);
+    filters = {};
+    selected = pending;
     draw();
   });
   posterSources.set('Money', ({ start, end, planId, allocations = [], basis = 'all' }) => {
