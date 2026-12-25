@@ -2,7 +2,7 @@
 
 Open [index.html](index.html) from the checkout in a recent Chromium browser. No server or installation is needed. Use sample values only. Reload to discard changes. The timer is a foreground interaction study, not a background alarm.
 
-Compare A (Zinc) and B (Warm Neutral) at the same width and theme. Change the palette mid-task to keep the same records. See the [design proposal](../../docs/cookbook/design-system.md#37-warm-neutral-with-monochrome-controls-m00-t09-proposal). This preview does not change production tokens.
+Compare A (Zinc) and B (Warm Neutral) at the same width and theme. Change the palette mid-task to keep the same records. See the [design proposal](../../docs/cookbook/design-system.md#37-warm-neutral-with-monochrome-controls-m00-t09-proposal). This preview does not change production tokens. Start the [Today/Progress owner-review packet](review/README.md) for eight same-data comparison screenshots, a recommendation and the decisions still awaiting your answer. See [P01/P02 technical evidence](P01-P02-VALIDATION.md) for the focused review checks and remaining gates.
 
 1. Log 250 mL, then edit that entry to 300 mL. The total should move from 700 to 950 to 1,000 mL.
 2. Start Focus. Visit Progress and return. Pause, resume or finish early. Completing a task is independent of the clock.
@@ -21,6 +21,14 @@ Open Progress directly for the month, or use Today > View week for the seven day
 - Log more water on Today. The volume changes, but the day count does not increase. Hide Intake in You and verify that its history remains in Progress.
 
 The local Chromium overflow check repeated the six viewport sizes, two root text sizes, two palettes and two themes above for Week, Month and Year (144 combinations). This is a layout check, not a readability or assistive technology sign-off.
+
+Run the focused Today/Progress checks with an already-installed browser:
+
+```bash
+node prototypes/p01/tests/today-progress-smoke.mjs "/path/to/chrome-headless-shell"
+```
+
+Add `--snapshots` to regenerate the eight review PNGs after the 336 layout/interaction cases pass. System scheme, reduced motion, compact-grid keyboard focus, corrections and unchanged hidden-mode history are checked separately from human comprehension.
 
 ## P03: Focus and tasks
 

@@ -64,6 +64,7 @@ export async function browser(executable, label) {
       ready: () => until(`document.readyState === 'complete' && !document.body.hasAttribute('data-loading')`),
       navigate: url => call('Page.navigate', { url }),
       size: (width, height) => call('Emulation.setDeviceMetricsOverride', { width, height, deviceScaleFactor: 1, mobile: false }),
+      media: features => call('Emulation.setEmulatedMedia', { features }),
       click: async selector => {
         const point = await run(`(() => { const el = document.querySelector(${JSON.stringify(selector)}); el.scrollIntoView({ block: 'center' }); const rect = el.getBoundingClientRect(); if (!rect.width || !rect.height) throw new Error('Control is not visible: ' + ${JSON.stringify(selector)}); return { x: rect.x + rect.width/2, y: rect.y + rect.height/2 }; })()`);
         await call('Input.dispatchMouseEvent', { ...point, type: 'mousePressed', button: 'left', clickCount: 1 });
@@ -72,7 +73,8 @@ export async function browser(executable, label) {
       set: (selector, value) => run(`{ const el = document.querySelector(${JSON.stringify(selector)}); el.value = ${JSON.stringify(value)}; el.dispatchEvent(new Event('input', { bubbles: true })); el.dispatchEvent(new Event('change', { bubbles: true })); }`),
       key: async key => {
         const event = { key, code: key === ' ' ? 'Space' : key, windowsVirtualKeyCode: { Escape: 27, Tab: 9, Enter: 13, ' ': 32 }[key] };
-        await call('Input.dispatchKeyEvent', { ...event, type: 'keyDown' });
+        const text = key === 'Enter' ? '\r' : undefined;
+        await call('Input.dispatchKeyEvent', { ...event, type: 'keyDown', text, unmodifiedText: text });
         await call('Input.dispatchKeyEvent', { ...event, type: 'keyUp' });
       },
       screenshot: async name => {

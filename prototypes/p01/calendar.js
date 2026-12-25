@@ -171,8 +171,11 @@ function renderCalendar() {
 function fitGrid() {
   const compact = grid.className === 'calendar' && grid.clientWidth < Math.max(384, 25 * parseFloat(globalThis.getComputedStyle(doc.documentElement).fontSize));
   $('#hint').hidden = !compact;
+  const moveFocus = compact && grid.contains(doc.activeElement);
+  if (moveFocus) picker.focus({ preventScroll: true });
   grid.inert = compact;
   grid.toggleAttribute('data-compact', compact);
+  if (moveFocus) picker.scrollIntoView({ block: 'center' });
 }
 new globalThis.ResizeObserver(fitGrid).observe(grid);
 grid.onkeydown = event => {

@@ -302,6 +302,8 @@ Ratios use the method in §3.6. For each theme, paired values are on canvas, the
 | Money on a large iPad | Align amounts with tabular digits and place transaction detail beside history only when it fits. This keeps related values easy to compare. | Narrow to split view and return without revealing hidden amounts, losing the selected transaction or discarding an edit. |
 | Private weekly poster | Lead with the selected period and one chosen activity. Use DM Sans weight and spacing to group the remaining entries without copying app controls into the export. | At reduced size, identify the week and activity. For a percentage-only savings recap, verify that amounts are absent from the image, accessible text and metadata. |
 
+**Owner-review packet:** [Today/Progress comparisons](../../prototypes/p01/review/README.md) now show eight same-data captures and recommend Warm Neutral + Four lines for review, with owner choices explicitly Pending. The [focused validation record](../../prototypes/p01/P01-P02-VALIDATION.md) includes 336 layout cases, System-theme equivalence and compact-grid focus handling. This is preparation for a decision, not visual approval, native acceptance or token adoption.
+
 Use labeled synthetic examples. Compare both themes across all four window classes, including 200% text in the app. Record which action people find first and which values they can read. Keep the existing DM Sans and Hugeicons family fixed during comparison so a typeface or icon change does not obscure the effect of the palette.
 
 ### 3.8 Type and icons for the comparison

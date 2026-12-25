@@ -129,7 +129,7 @@ i.focus,i.read,i.intake,i.money { --y: -388px; }
 button,h2 { isolation: isolate; }
 button:not(.primary),h2 { background-color: var(--paper); }
 dialog button:not(.primary),dialog h2,nav button:not(.primary),.timer h2 { background-color: var(--panel); }
-@media (prefers-color-scheme:dark) { [data-theme=system] i { filter: invert(1); mix-blend-mode: screen; } }
+@media (prefers-color-scheme:dark) { [data-theme=system] i { background-color: var(--paper); background-blend-mode: screen; filter: invert(1); mix-blend-mode: screen; } }
 @media (prefers-reduced-motion:no-preference) { dialog[open] { animation: enter 180ms ease-out; } }
 @keyframes enter { from { transform: translateY(8px); } }
 @media (max-height:479px), (max-width:19rem) { nav { position: static; flex-wrap: wrap; } }
