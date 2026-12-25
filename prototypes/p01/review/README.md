@@ -79,4 +79,6 @@ Run from the repository root with an already-installed Chromium executable. With
 
 The captures reuse the [existing font and icon assets with their notices](../README.md#assets), not new brand artwork.
 
+Continue to the [Money and poster review](money-and-posters.md) for the next representative surfaces. Their layouts, dimensions and actual participant observations remain separate from the accepted two-item direction.
+
 See [technical evidence and scoped Delivery Gate](../P01-P02-VALIDATION.md) for the 336 layout cases, two prototype fixes, harness corrections and unverified native/accessibility gates.

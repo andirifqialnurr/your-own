@@ -74,6 +74,14 @@ Open Modes > Money. Use only synthetic data. This [Money study](../../docs/cookb
 
 Local Chromium smoke checks covered the transfer example, corrections, filtering, account adjustments and archiving, an over-balance warning, plan copy and review, goal history, a large integer beyond JavaScript’s safe Number range, failed saves and retries. The 48 P01 display combinations were checked for horizontal overflow and preservation of a masked overview with an open transaction draft. Masking is a display preference, not encryption. It does not hide what you type in the editor or redact names. Device, screen-reader, multi-device conflict and production accounting validation remain open.
 
+The later [Money/poster owner packet](review/money-and-posters.md) and [new validation record](P06-P07-VALIDATION.md) add a checked-in repeatable test, replacing reliance on the missing temporary helper for its covered cases:
+
+```bash
+node prototypes/p01/tests/money-review-smoke.mjs "/path/to/chrome-headless-shell"
+```
+
+Add `--snapshots` to regenerate the twelve Money/poster review PNGs after its 144 layout cases, ledger/planning interactions and six real PNG/JSON export pairs pass. These are browser/fixture checks, not native iPad or full M07 acceptance.
+
 ## P07: Private progress posters
 
 Open Progress > Create recap. Nothing here publishes a post. [The poster study](../../docs/cookbook/design-system.md#811-choosing-what-goes-on-a-poster) remains a proposal, not an approved template catalog or M08 implementation.

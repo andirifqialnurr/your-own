@@ -759,6 +759,8 @@ Goal bars/rings show numeric actual/target separately; visual saturation stops a
 
 **Walkthrough.** Use the PRD's synthetic rupiah example, not a default currency. Start with Rp500,000 in Cash and Rp1,000,000 in Bank. Record Rp200,000 from Bank to Cash. Expect Cash Rp700,000 and Bank Rp800,000, with combined balances still Rp1,500,000 and no income or expense. Record a separate Rp200,000 goal contribution. Ask which figures changed before revealing the totals again. Only goal progress should change. Repeat with a lost transfer acknowledgement. This tests comprehension; [atomicity and exact arithmetic](../BACKEND_TECH_SPEC.md#16-money-service) need real M07 tests.
 
+**P06/P07 review evidence.** The [Money and poster packet](../../prototypes/p01/review/money-and-posters.md) provides masked/revealed wide and narrow browser captures using the selected Warm direction. Its [checked-in browser test and validation](../../prototypes/p01/P06-P07-VALIDATION.md) cover 144 Money layouts, exact fixture transfers/plans/goals, retained drafts and real selected-only exports. A short Edit action now has the 48px minimum target. No native iPad, full M07 or M00-T09 acceptance follows.
+
 ### 7.3 Chart rendering and platform ownership
 
 **User website: ApexCharts is selected in principle, with installation/integration on hold pending licensing clarification under Decision 0004.** Core/React-wrapper versions, license/entitlements, Next.js compatibility, browser support and bundle cost must still pass M00-T04/M00-T09 review. Do not substitute a starter's Recharts/Chart.js component without an explicit decision. Admin may reuse this adapter for approved operational charts after scope/license review; this adds no private staff tracking dashboard.
@@ -814,6 +816,8 @@ Keep author attribution and the period visible in each layout. Try the §3.7 dat
 - At normal feed size, ask a reader to identify the author, period and whether the figures are planned or recorded. At 200% app text, check that preview controls remain reachable without changing the export dimensions. Verify that switching app themes leaves the selected poster variant intact.
 
 **P07 prototype evidence.** The [HTML study](../../prototypes/p01/README.md#p07-private-progress-posters) now exercises these three compositions with selected in-memory sources, explicit poster variants, accessible text and private PNG/text/JSON downloads. See its [validation record](../../prototypes/p01/P07-VALIDATION.md). Candidate dimensions and version tags are local fixture choices, not approved production templates. M00-T09 and M08-T04–T07 remain unchecked; native export, persistence and publication are not implemented by this study.
+
+**Subsequent owner-review packet.** [Actual Light/Dark exports for all three compositions](../../prototypes/p01/review/money-and-posters.md#private-poster-compositions) now accompany the wide Money review. The [new evidence](../../prototypes/p01/P06-P07-VALIDATION.md) verifies six PNG/JSON export pairs without source amounts/notes, and unchanged previews on app-theme changes. These explicitly Warm examples do not choose a production default variant, final dimensions or all template geometry. Owner/participant legibility observations remain Not observed.
 
 ### 8.2 Publishing and social inventory
 

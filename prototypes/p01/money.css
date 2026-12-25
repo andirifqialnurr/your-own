@@ -8,7 +8,7 @@
 #money-simulation { border-top: 1px solid var(--rule); margin-top: 24px; }
 #money-simulation summary { cursor: pointer; padding-block: 12px; min-height: 48px; }
 #money-simulation p { margin-top: 8px; }
-#money-page button { max-width: 100%; }
+#money-page button { min-width: 48px; max-width: 100%; }
 #money-page label { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
 #money-page dl { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.5fr); gap: 12px; margin-block: 16px; }
 #money-page dd { margin: 0; border: 0; padding: 0; text-align: right; }
