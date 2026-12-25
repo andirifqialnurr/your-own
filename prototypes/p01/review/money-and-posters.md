@@ -82,4 +82,6 @@ node prototypes/p01/tests/money-review-smoke.mjs "/path/to/chrome-headless-shell
 
 The checked-in test replaces reliance on the missing temporary Money helper for the cases it covers. It tests 144 Money layouts, manual records/plans/goals, masking/drafts and six real PNG/JSON export pairs. This is not complete M07 accounting, server transaction, persistence or conflict verification. Without `--snapshots`, outputs remain in the test's temporary directory; with it, the twelve named review PNGs are regenerated after all assertions pass.
 
+The subsequent [daily-modes review](daily-modes.md) covers Focus, Read, Intake and an opt-in Today hierarchy comparison; it does not change the selected palette/calendar direction.
+
 See [executed evidence and scoped Delivery Gate](../P06-P07-VALIDATION.md), the [earlier P07 projection/overflow tests](../P07-VALIDATION.md), [asset notices](../README.md#assets) and [Today/Progress direction packet](README.md).

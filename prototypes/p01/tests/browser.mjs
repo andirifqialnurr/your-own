@@ -65,6 +65,7 @@ export async function browser(executable, label) {
       navigate: url => call('Page.navigate', { url }),
       size: (width, height) => call('Emulation.setDeviceMetricsOverride', { width, height, deviceScaleFactor: 1, mobile: false }),
       media: features => call('Emulation.setEmulatedMedia', { features }),
+      movePointer: (x, y) => call('Input.dispatchMouseEvent', { type: 'mouseMoved', x, y }),
       click: async selector => {
         const point = await run(`(() => { const el = document.querySelector(${JSON.stringify(selector)}); el.scrollIntoView({ block: 'center' }); const rect = el.getBoundingClientRect(); if (!rect.width || !rect.height) throw new Error('Control is not visible: ' + ${JSON.stringify(selector)}); return { x: rect.x + rect.width/2, y: rect.y + rect.height/2 }; })()`);
         await call('Input.dispatchMouseEvent', { ...point, type: 'mousePressed', button: 'left', clickCount: 1 });

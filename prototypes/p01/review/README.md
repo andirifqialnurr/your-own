@@ -65,7 +65,7 @@ Keep observations as **Not observed** until an actual owner/participant complete
 |---|---|---|
 | Palette direction | Warm Neutral | Accepted as direction only in Decision 0037 |
 | Week/month mark direction | Four lines, subject to the legend/gap check above | Accepted as direction only in Decision 0037 |
-| Today hierarchy | Review the current idle Focus prominence before changing it | Pending |
+| Today hierarchy | Compare the current panel with the [quiet-idle trial](daily-modes.md) | Pending; normal index.html still uses the panel |
 
 The accepted Warm Neutral and Four lines choice selects the direction for subsequent design work only. It does not close M00-T09, approve device support, enable social, authorize real data, or change Flutter tokens automatically. Poster variants and P03–P09 still need their separate review.
 
@@ -79,6 +79,6 @@ Run from the repository root with an already-installed Chromium executable. With
 
 The captures reuse the [existing font and icon assets with their notices](../README.md#assets), not new brand artwork.
 
-Continue to the [Money and poster review](money-and-posters.md) for the next representative surfaces. Their layouts, dimensions and actual participant observations remain separate from the accepted two-item direction.
+Continue to the [Money and poster review](money-and-posters.md) and [daily modes/Today hierarchy trial](daily-modes.md) for the remaining representative surfaces. Their layouts, dimensions and actual participant observations remain separate from the accepted two-item direction.
 
 See [technical evidence and scoped Delivery Gate](../P01-P02-VALIDATION.md) for the 336 layout cases, two prototype fixes, harness corrections and unverified native/accessibility gates.

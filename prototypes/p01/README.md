@@ -62,6 +62,16 @@ Open Modes > Intake or Today > Intake history. The sample day starts with 700 mL
 
 Local Chromium checks covered correction, deletion, day changes, coffee-only activity, target dates, ten unit round trips, simulated failures and retries, a running Focus timer, reminder controls and a water draft across the 48 P01 display combinations. The [Intake study](../../docs/cookbook/design-system.md#721-today-and-intake-study) uses in-memory records. No real notifications, offline storage, remote sync, conflicting devices or native accessibility checks are included.
 
+### Repeatable P03–P05 and hierarchy review
+
+The [daily-modes owner packet](review/daily-modes.md) compares the existing Today panel with an **opt-in quiet-idle trial** and captures Focus, Read and Intake in both themes. Normal `index.html` retains the panel; `?today-layout=quiet` opens the trial without saving a preference. This does not adopt a new hierarchy or Flutter tokens.
+
+```bash
+node prototypes/p01/tests/modes-review-smoke.mjs "/path/to/chrome-headless-shell"
+```
+
+Add `--snapshots` to regenerate its thirteen named PNGs after 384 layout cases and the declared interactions pass. The [validation record](P03-P05-VALIDATION.md) distinguishes test-only clock transitions from actual foreground screenshots, native/device proof and owner observations. It also records the hidden-Focus detail fix, minimum task Edit target and accurate book-removal warning.
+
 ## P06: Money records and plans
 
 Open Modes > Money. Use only synthetic data. This [Money study](../../docs/cookbook/design-system.md#724-money-records-and-plans) starts after setup with two sample accounts and whole rupiah (IDR, zero decimal places). Amount fields accept digits without separators. The preview uses `BigInt` for ledger arithmetic. It neither selects a production default currency nor connects to a bank.

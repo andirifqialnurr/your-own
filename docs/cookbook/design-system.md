@@ -403,6 +403,8 @@ For the §3.7 comparison, keep one reading order: date, active Focus session if 
 
 Use 4 units between a title and its metadata, 16 between entries and 24 between groups. Test one shared surface for a running timer and its controls. Leave repeated task and book rows unboxed so their titles share a common edge. Use the same composition in both palettes before varying spacing.
 
+**Opt-in hierarchy comparison:** the [daily-modes review](../../prototypes/p01/review/daily-modes.md) now pairs the current idle Focus panel with `?today-layout=quiet`, a lighter idle group using identical records and action order. Active/paused work keeps the panel. The default prototype remains unchanged pending the owner's hierarchy choice; this trial does not settle the AppCard padding difference below or adopt Flutter tokens.
+
 **Open spacing decision:** [Flutter AppCard](../../apps/mobile/lib/shared_ui/surfaces/app_card.dart) uses 16/24 units of compact/expanded padding; §4.2 specifies 20/28. Compare the two with the same content, palette and window size. At 200% text, record whether the water action wraps, the correction stays reachable and the timer fits. Keep 48×48 targets in both variants. Resolve the difference before changing the component or specification.
 
 ## 5. Navigation and core components
@@ -734,6 +736,8 @@ Goal bars/rings show numeric actual/target separately; visual saturation stops a
 **Recovery and privacy.** Preserve the selected book and draft across resize and timer completion. Show pending sync only after local save. If two devices edited the same book from the same version, show both dated positions for review. Do not add the advances together or silently choose the higher page. Keep private notes out of Today and automatic recap fields. In Progress, separate pages advanced, reading days and finished books so each optional goal uses the right measure.
 
 **Walkthrough.** With labeled synthetic books, ask a reader to update the one with a long title, no cover and no known total. Use the [page history example](../BACKEND_TECH_SPEC.md#14-read-service): moving from page 40 to 58 adds 18 pages. Correct that entry to 55 and expect 15 pages advanced. Confirm that the other book stays unchanged and the reader can finish the first book without inventing a total. Repeat in both themes at 200% text and check keyboard and screen-reader access to each book's action.
+
+**P03–P05 review evidence.** The [daily-mode packet](../../prototypes/p01/review/daily-modes.md) and [384-case browser record](../../prototypes/p01/P03-P05-VALIDATION.md) now cover Focus transitions/tasks, reading corrections/explicit completion and Intake recovery/units/targets. Hidden Focus omits attached task/label text while retaining controls; task Edit targets meet 48px; book removal no longer claims separate snapshots/posts do not exist. Native persistence/lifecycle, human comprehension and the quiet-idle hierarchy choice remain open.
 
 #### 7.2.4 Money records and plans
 

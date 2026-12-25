@@ -5,6 +5,7 @@ const $ = selector => doc.querySelector(selector);
 const dialog = $('dialog');
 const modes = ['Focus', 'Read', 'Intake', 'Money'];
 const firstUse = new globalThis.URL(globalThis.location.href).searchParams.has('first-use');
+doc.documentElement.dataset.todayLayout = new globalThis.URL(globalThis.location.href).searchParams.get('today-layout') === 'quiet' ? 'quiet' : 'panel';
 let setupComplete = !firstUse;
 const previewPreferences = { currency: firstUse ? '' : 'IDR', moneyLocked: !firstUse };
 const pendingChanges = new Map();

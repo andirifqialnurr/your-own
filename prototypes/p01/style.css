@@ -92,6 +92,7 @@ main:focus { outline: none; }
 #workspace .timer .clock { margin: 0 0 8px; }
 #task-list > div, #history > div { border-top: 1px solid var(--rule); margin-top: 16px; padding-top: 12px; }
 #task-list .plain, #history .plain { padding-inline: 8px; }
+#focus-page button { min-width: 48px; }
 #task-list small { margin-left: 38px; }
 #task-list p, #focus-summary { margin-top: 12px; }
 #content label:has(input[type=checkbox]) { display: flex; align-items: center; }
@@ -101,6 +102,8 @@ main:focus { outline: none; }
 #timer:has(#finish[hidden]) .clock { display: none; }
 #timer:has(#finish[hidden]) #phase { order: 3; flex-basis: 100%; }
 #timer:has(#finish[hidden]) .actions { margin: 0; }
+[data-today-layout=quiet] #today #timer:has(#finish[hidden]) { padding: 0; border: 0; border-radius: 0; background: transparent; }
+[data-today-layout=quiet] #today #timer:has(#finish[hidden]) h2 { background: var(--paper); }
 #you p { max-width: 60ch; margin: 8px 0 16px; }
 label:has(input[type=checkbox]) { display: flex; align-items: center; gap: 12px; min-height: 48px; margin-top: 8px; border-radius: 8px; padding: 4px; }
 input[type=checkbox] { appearance: none; min-height: 0; width: 22px; height: 22px; border-radius: 6px; padding: 0; margin: 0; flex: none; }

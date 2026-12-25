@@ -262,7 +262,7 @@
       view.append(row);
     });
     const remove = action('Remove book', () => {
-      confirm('Remove book?', `Removing ${book.title} deletes its history and recalculates reading totals. This preview has no published snapshots.`, 'Remove book', () => {
+      confirm('Remove book?', `Removing ${book.title} deletes its history and recalculates reading totals. This does not recall saved snapshots, posts or downloaded copies.`, 'Remove book', () => {
         books.splice(books.indexOf(book), 1);
         refresh('Book removed.');
       });

@@ -244,7 +244,7 @@
     const paused = current?.since === null;
     const stopwatch = current?.kind === 'Stopwatch';
     $('#timer').hidden = !visible.has('Focus') && !current;
-    $('#attached').textContent = [current?.task?.title, current?.label].filter(Boolean).join(' · ');
+    $('#attached').textContent = visible.has('Focus') ? [current?.task?.title, current?.label].filter(Boolean).join(' · ') : '';
     $('#phase').textContent = current ? `${current.kind} · ${paused ? 'Paused' : stopwatch ? 'Elapsed' : 'Remaining'}` : message || 'Pomodoro or stopwatch';
     toggle.textContent = !current ? 'Start focus' : paused ? 'Resume' : 'Pause';
     finish.hidden = !current;
