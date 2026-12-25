@@ -2,7 +2,7 @@
 
 ## Scope and status
 
-M00-T09 support: prepare an owner-review packet for P01 Today and P02 Progress, inspect actual rendered alternatives and correct bounded technical defects. Direction remains Personal Productivity Journal, Energy 1 / Rhythm 2 / Motion 2. No new palette, navigation direction, font, icon family or production token is adopted. The [owner packet](review/README.md) recommends Warm Neutral + Four lines but records every owner choice as Pending.
+M00-T09 support: prepare an owner-review packet for P01 Today and P02 Progress, inspect actual rendered alternatives and correct bounded technical defects. Direction remains Personal Productivity Journal, Energy 1 / Rhythm 2 / Motion 2. No new palette, navigation direction, font, icon family or production token is adopted. At this technical-review checkpoint the [owner packet](review/README.md) recommended Warm Neutral + Four lines with choices Pending. The later [Decision 0037](../../docs/cookbook/decisions/0037-journal-visual-direction.md) accepts those two directions only; it does not retroactively supply human observations or native evidence.
 
 The owner's continuation authorized this review, not self-approval of the design. Full M00-T09 still requires its stated assets, representative native/device, chart, privacy and acceptance evidence. The ApexCharts license hold is unchanged.
 
@@ -61,7 +61,7 @@ P07/P08/P09 regressions pass again for the shared style/helper changes, includin
 
 ## Limits and acceptance still needed
 
-- Owner/participant observations, first-click choices and the palette/calendar decision are Pending, not invented from automated checks. The idle Focus hierarchy and below-fold Reading/weekly section need a workflow preference.
+- Owner/participant observations and first-click choices remain Not observed, not invented from automated checks. The later palette/calendar direction acceptance in Decision 0037 is a decision, not a usability result. The idle Focus hierarchy and below-fold Reading/weekly section need a workflow preference.
 - Root text at 200% is a reflow probe, not native text scaling, real browser zoom, keyboard-inset or screen-reader validation. No Android, iPhone or iPad acceptance is supplied here.
 - Progress is a loaded, synchronous in-memory projection. A boot preparation message, existing failed-save flows and pending fixtures do not validate remote calendar loading/error/retry, persistence, restart, conflicts or timezones.
 - Named day/list detail supplies a non-shade alternative. The square scale is not claimed to meet adjacent-swatch 3:1. Four-line position comprehension also remains a human readability question.
@@ -86,4 +86,4 @@ P07/P08/P09 regressions pass again for the shared style/helper changes, includin
 
 Untouched blocks outside this edit: no new gradients, glass, shadows, badges, cards, animation language, typography scale, radius system, chart palette or application shell redesign. Other Purpose-Gate/Quality Locks are unchanged, not an application-wide sign-off.
 
-Next action: owner reviews the paired images and actual tasks, then explicitly selects or revises the proposed direction. Do not adopt Flutter tokens or check M00-T09 from this packet alone.
+Subsequent direction checkpoint: the owner's contextual “lanjutkan” accepts Warm Neutral + Four Lines under Decision 0037. Next: continue the remaining bounded design reviews and evidence, including Money/posters. Do not adopt Flutter tokens or check M00-T09 from this packet alone.

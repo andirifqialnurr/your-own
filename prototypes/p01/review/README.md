@@ -1,10 +1,10 @@
 # Today and Progress owner review
 
-**Status: recommendation prepared, owner choice pending.** This packet supports M00-T09; it does not approve production tokens or complete that task. The owner's “silahkan lanjutkan” followed the offer to review P01/P02, not a choice between the alternatives. The [design system](../../../docs/cookbook/design-system.md) remains the design authority.
+**Status: Warm Neutral + Four Lines selected as the next design direction.** The owner's later “lanjutkan” answered the explicit direction question after `f2b6486`; [Decision 0037](../../../docs/cookbook/decisions/0037-journal-visual-direction.md) records its limited scope. The earlier “silahkan lanjutkan” only authorized this packet. Production tokens, full M00-T09 acceptance and actual participant observations remain open. The [design system](../../../docs/cookbook/design-system.md) remains the design authority.
 
-## Recommended direction to review
+## Selected direction for the next review
 
-Try **Warm Neutral + Four lines** as the preferred direction for the next review. Keep DM Sans, Hugeicons Free Stroke Rounded and System/Light/Dark.
+Continue with **Warm Neutral + Four lines** as the selected design direction. Keep DM Sans, Hugeicons Free Stroke Rounded and System/Light/Dark.
 
 Warm Neutral matches the requested personal journal direction: the date gets a restrained editorial accent while actions stay monochrome. Zinc is the more neutral alternative and remains available. The screenshots hold records, type, layout and controls constant; this is a palette comparison, not evidence that either palette improves wellbeing or task performance.
 
@@ -59,15 +59,15 @@ Open [the interactive prototype](../index.html) and use sample values only. Relo
 
 Keep observations as **Not observed** until an actual owner/participant completes these tasks. Automated script outcomes do not supply first-click choices, readability opinions or mistakes on their behalf.
 
-## Owner response needed
+## Owner choices and remaining review
 
 | Decision | Agent recommendation | Owner response |
 |---|---|---|
-| Palette direction | Warm Neutral | Pending |
-| Week/month mark direction | Four lines, subject to the legend/gap check above | Pending |
+| Palette direction | Warm Neutral | Accepted as direction only in Decision 0037 |
+| Week/month mark direction | Four lines, subject to the legend/gap check above | Accepted as direction only in Decision 0037 |
 | Today hierarchy | Review the current idle Focus prominence before changing it | Pending |
 
-A reply accepting Warm Neutral and Four lines selects the direction for subsequent design work only. It does not close M00-T09, approve device support, enable social, authorize real data, or change Flutter tokens automatically. Poster variants and P03–P09 still need their separate review.
+The accepted Warm Neutral and Four lines choice selects the direction for subsequent design work only. It does not close M00-T09, approve device support, enable social, authorize real data, or change Flutter tokens automatically. Poster variants and P03–P09 still need their separate review.
 
 ## Reproduce the captures
 
