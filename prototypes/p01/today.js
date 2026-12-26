@@ -44,6 +44,22 @@ function action(text, click) {
   return button;
 }
 
+function retainFocus(selector, fallback) {
+  const source = doc.activeElement;
+  const container = source?.closest(selector);
+  if (!container) return () => {};
+  const controls = () => [...container.querySelectorAll('button,input,select,a[href]')].filter(control => !control.disabled && control.getClientRects().length);
+  const index = controls().indexOf(source);
+  return () => {
+    if (source.isConnected || doc.activeElement !== doc.body || dialog.open) return;
+    const candidates = controls();
+    const target = candidates[Math.min(Math.max(0, index), candidates.length - 1)] || $(fallback);
+    if (!target?.getClientRects().length) return;
+    target.focus({ preventScroll: true });
+    target.scrollIntoView({ block: 'nearest' });
+  };
+}
+
 function show(title, ...children) {
   $('#dialog-form').onsubmit = event => event.preventDefault();
   $('#title').textContent = title;

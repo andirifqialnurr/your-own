@@ -1,4 +1,4 @@
-/* global $, doc, element, action, show, dialog, navigate, render, sampleToday, sampleWeek, moneyDays, date, today, posterSources, posterId, firstUse, previewPreferences, pendingChanges */
+/* global $, doc, element, action, show, dialog, navigate, render, retainFocus, sampleToday, sampleWeek, moneyDays, date, today, posterSources, posterId, firstUse, previewPreferences, pendingChanges */
 'use strict';
 
 {
@@ -121,6 +121,9 @@
     pendingChanges.set('Money', { count: pending.length });
     previewPreferences.moneyLocked = !!(accounts.length || transactions.length || plans.size || goals.length);
     dialog.close();
+    const restoreAccount = retainFocus('#wallets', '#add-wallet');
+    const restoreGoal = retainFocus('#goals-list', '#add-goal');
+    const transactionControl = doc.activeElement?.closest('#payment') ? doc.activeElement : null;
     moneyDays.clear();
     const activity = new Map();
     function mark(day, name) {
@@ -135,6 +138,11 @@
     draw();
     $('#money-notice').textContent = message;
     render(message);
+    restoreAccount();
+    restoreGoal();
+    if (transactionControl && !transactionControl.isConnected && doc.activeElement === doc.body && !dialog.open) {
+      ($('#payment').hidden ? $('#add-payment') : $('#payment')).focus();
+    }
   }
 
   function accountForm(account, afterSave) {

@@ -1,4 +1,4 @@
-/* global $, doc, element, checkbox, action, show, dialog, render, navigate, visible, tasks, done, completed:writable, sessions:writable, posterSources, posterId, sampleToday */
+/* global $, doc, element, checkbox, action, show, dialog, render, retainFocus, navigate, visible, tasks, done, completed:writable, sessions:writable, posterSources, posterId, sampleToday */
 'use strict';
 
 {
@@ -199,9 +199,13 @@
   }
 
   function refresh() {
+    const restoreTask = retainFocus('#tasks,#task-list', '#task-filter');
+    const restoreSession = retainFocus('#history', '#toggle');
     drawTasks();
     historyView();
     render();
+    restoreTask();
+    restoreSession();
   }
 
   function elapsed() {

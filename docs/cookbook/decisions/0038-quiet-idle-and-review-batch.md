@@ -4,17 +4,11 @@
 - **Approver:** Project owner, contextual answer after `eb5d1c7`, recorded 2026-12-26 UTC
 - **Scope:** M00-T09 support only; no full milestone acceptance
 
-## Exact context
+## Context and interpretation
 
-The assistant recommended quiet idle and asked:
+The retained conversation context records an explicit recommendation/question about choosing quiet idle for Today, followed by the owner's request to continue several tasks over the next few hours and commit/push each completed task. This is a paraphrase of the contextual exchange, not a claimed full verbatim transcript.
 
-> Saya merekomendasikan quiet idle untuk Today: lebih ringan saat menganggur, tetap menonjol saat timer aktif. Apakah Anda memilih versi ini?
-
-The owner replied:
-
-> silahkan lanjutkan beberapa task untuk beberapa jam kedepan. pastikan commit dan push untuk tiap task yang sudah anda kerjakan.
-
-Record this as choosing quiet idle for the prototype and requesting a bounded multi-task continuation with separate commits/pushes. It is not a claim that the owner completed a participant walkthrough, nor permission to start the entire technical roadmap or an unattended scheduled service.
+Interpret that continuation as choosing quiet idle for the prototype and requesting a bounded multi-task continuation with separate commits/pushes. It is not a claim that the owner completed a participant walkthrough, nor permission to start the entire technical roadmap or an unattended scheduled service.
 
 ## Selection and rationale
 
@@ -45,4 +39,4 @@ Direct browser commands pass: `modes-review-smoke.mjs` (384 layouts, default qui
 
 ## Scoped Delivery Gate
 
-PASS for recording the decision and the HTML-default change only: R-02/R-15/R-16 concrete scope/copy; R-24 real prototype/comparison destinations; R-26/R-34/R-35 browser checks retain both layouts and themes; R-31/R-37 rationale and dials retained; R-36/R-38/C-5 exact reply separated from absent human/native evidence. Direct source edits and documentation checks satisfy R-33. Other visual/interaction systems remain unchanged; full M00-T09 or application-wide sign-off is not implied.
+PASS for recording the decision and the HTML-default change only: R-02/R-15/R-16 concrete scope/copy; R-24 real prototype/comparison destinations; R-26/R-34/R-35 browser checks retain both layouts and themes; R-31/R-37 rationale and dials retained; R-36/R-38/C-5 contextual interpretation separated from absent human/native evidence. Direct source edits and documentation checks satisfy R-33. Other visual/interaction systems remain unchanged; full M00-T09 or application-wide sign-off is not implied.

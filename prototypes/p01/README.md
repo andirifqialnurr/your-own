@@ -72,6 +72,14 @@ node prototypes/p01/tests/modes-review-smoke.mjs "/path/to/chrome-headless-shell
 
 Add `--snapshots` to regenerate its thirteen named PNGs after 384 layout cases and the declared interactions pass. The [validation record](P03-P05-VALIDATION.md) distinguishes test-only clock transitions from actual foreground screenshots, native/device proof and owner observations. It also records the hidden-Focus detail fix, minimum task Edit target and accurate book-removal warning.
 
+### Mutation focus return
+
+The [focus-return record](FOCUS-RETURN-VALIDATION.md) covers rebuilt Focus task/session and Money account/transaction/goal controls, empty-list fallbacks and native keyboard continuation. It is not a screen-reader/native-device certification.
+
+```bash
+node prototypes/p01/tests/focus-return-smoke.mjs "/path/to/chrome-headless-shell"
+```
+
 ## P06: Money records and plans
 
 Open Modes > Money. Use only synthetic data. This [Money study](../../docs/cookbook/design-system.md#724-money-records-and-plans) starts after setup with two sample accounts and whole rupiah (IDR, zero decimal places). Amount fields accept digits without separators. The preview uses `BigInt` for ledger arithmetic. It neither selects a production default currency nor connects to a bank.
