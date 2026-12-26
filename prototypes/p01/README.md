@@ -140,6 +140,14 @@ node prototypes/p01/tests/profile-smoke.mjs "/path/to/chrome-headless-shell"
 
 The test uses an already-installed browser, opens two isolated sample tabs and writes its screenshots/diagnostics to a temporary directory. See [P08 validation and Delivery Gate](P08-VALIDATION.md) for the 192 layout cases, interaction record and limits.
 
+### Empty all-mode journal and first records
+
+The [first-record validation](FIRST-RECORD-VALIDATION.md) starts a separate synthetic first-use tab, explicitly chooses all four modes/IDR, checks empty views, then records the first task/session, book/page, water and manual account/expense. Its 432 layout cases complement P08's existing Read-only and Money-enable flows; they do not implement auth or durable storage.
+
+```bash
+node prototypes/p01/tests/first-record-smoke.mjs "/path/to/chrome-headless-shell"
+```
+
 ## P09: A short visit to Circle
 
 Open Circle for an empty, tab-only social study. It does not enable production social features or contact anyone. The [Circle proposal](../../docs/cookbook/design-system.md#821-a-short-visit-to-circle), M13 and the A0 moderation gate remain unchanged. Reposts and messages are not included.
