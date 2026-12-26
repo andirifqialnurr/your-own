@@ -1,6 +1,6 @@
 # Today hierarchy, Focus, Read and Intake review
 
-**Status: review prepared. Quiet idle is a proposal, not the new default.** [Decision 0037](../../../docs/cookbook/decisions/0037-journal-visual-direction.md) selects Warm Neutral + Four Lines only. It does not approve this hierarchy alternative, native behavior or production tokens.
+**Status: quiet idle is selected for the standalone prototype in [Decision 0038](../../../docs/cookbook/decisions/0038-quiet-idle-and-review-batch.md).** The owner's batch continuation answered the explicit quiet-idle question after `eb5d1c7`. Decision 0037's Warm Neutral + Four Lines direction remains selected. Native behavior, production tokens and actual participant observations remain unverified.
 
 The direction stays Personal Productivity Journal, Energy 1 / Rhythm 2 / Motion 2. Keep quick capture visible, make an actual running/paused timer the focal point, and use text-led lists for books and dated records. All values are synthetic fixtures. Real book titles/authors are metadata, not reproduced book content.
 
@@ -8,10 +8,10 @@ The direction stays Personal Productivity Journal, Energy 1 / Rhythm 2 / Motion 
 
 Open [the interactive prototype](../index.html) from a local checkout, then append one of these query strings to its address:
 
-- A, current panel: `index.html?today-layout=panel`
-- B, quiet-idle trial: `index.html?today-layout=quiet`
+- A, historical panel comparison: `index.html?today-layout=panel`
+- B, selected quiet idle: `index.html?today-layout=quiet`
 
-Normal `index.html` still uses A. The query is a review switch, not a saved user preference or a new navigation destination.
+Normal `index.html` now uses B; A remains reachable explicitly. The query is a review switch, not a saved user preference or a new navigation destination.
 
 | A: panel, Light | B: quiet idle, Light |
 |---|---|
@@ -23,7 +23,7 @@ Normal `index.html` still uses A. The query is a review switch, not a saved user
 
 The trial removes the idle surface, border and padding, not the Start action, timer choice, phase message or record groups. Controls and data stay in the same order. The measured idle group is shorter in this 390×844 viewport. That does not prove faster logging or better comprehension. Reading and the weekly strip still require scrolling with all modes visible; this is not a claim that everything now fits above the fold.
 
-**Recommendation:** prefer quiet idle for the next review so an unused timer does not occupy the same surface treatment as active work. Keep the panel when a session is running or paused. The owner has not selected A or B yet.
+**Selected direction:** quiet idle gives an unused timer less surface weight while retaining the panel for a running/paused session. This is the selected prototype hierarchy, not a measured improvement in human task performance.
 
 ## Active Focus stays prominent
 
@@ -71,7 +71,7 @@ The optional 800 mL target used in the test is a behavior fixture, **not an inta
 | Correct a dated reading position and explain why page totals were recalculated rather than added twice. | Not observed |
 | Correct a water entry, locate the pending state and distinguish volume from a goal and coffee count. | Not observed |
 
-The palette/calendar direction is already selected. The remaining Today hierarchy choice is **panel versus quiet idle**, not a request to choose the palette again. Mode layouts, human comprehension, device/keyboard behavior and full M00-T09 acceptance remain open.
+Palette/calendar and quiet-idle hierarchy directions are selected. Mode-layout refinements, human comprehension, device/keyboard behavior and full M00-T09 acceptance remain open. The comparison captures remain historical evidence, not a participant test result.
 
 ## Reproduce
 

@@ -12,7 +12,7 @@ Four lines preserves mode identity in a fixed Focus / Read / Intake / Money orde
 
 ## Compare Today
 
-Each image is an actual 390×844 Chromium viewport, 16px root text, DPR 1, with the same unmodified synthetic fixtures. Click an image for full size. They are screenshots, not interactive controls.
+Each image is an actual 390×844 Chromium viewport, 16px root text, DPR 1, with the same unmodified synthetic fixtures. These palette captures intentionally retain the historical panel layout; Decision 0038's quiet-idle default is shown in the [daily-modes packet](daily-modes.md). Click an image for full size. They are screenshots, not interactive controls.
 
 | A: Zinc Light | B: Warm Light |
 |---|---|
@@ -65,7 +65,7 @@ Keep observations as **Not observed** until an actual owner/participant complete
 |---|---|---|
 | Palette direction | Warm Neutral | Accepted as direction only in Decision 0037 |
 | Week/month mark direction | Four lines, subject to the legend/gap check above | Accepted as direction only in Decision 0037 |
-| Today hierarchy | Compare the current panel with the [quiet-idle trial](daily-modes.md) | Pending; normal index.html still uses the panel |
+| Today hierarchy | [Quiet idle](daily-modes.md), retaining an active panel | Accepted for the HTML default in Decision 0038; no native adoption |
 
 The accepted Warm Neutral and Four lines choice selects the direction for subsequent design work only. It does not close M00-T09, approve device support, enable social, authorize real data, or change Flutter tokens automatically. Poster variants and P03–P09 still need their separate review.
 

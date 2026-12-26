@@ -188,7 +188,7 @@ try {
   await page.check(`$('#today').innerText.includes('Reading') && !$('#today').innerText.match(/Water|Tasks|Money/)`);
   assert.equal(await page.run(`JSON.stringify(Array.from({length:today},(_,i)=>records(i+1)))`),history);
 
-  await page.navigate(index);
+  await page.navigate(`${index}?today-layout=panel`);
   await page.ready();
   await page.size(390,844);
   await page.run(`document.fonts.ready.then(()=>true)`);

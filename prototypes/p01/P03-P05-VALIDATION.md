@@ -2,7 +2,7 @@
 
 ## Scope and status
 
-M00-T09 support for P03 Focus, P04 Read, P05 Intake and an opt-in Today hierarchy comparison. [Decision 0037](../../docs/cookbook/decisions/0037-journal-visual-direction.md) selects Warm Neutral + Four Lines as direction only. The [daily-modes packet](review/daily-modes.md) proposes quiet idle but does not make it the default or supply owner/participant acceptance.
+M00-T09 support for P03 Focus, P04 Read, P05 Intake and an opt-in Today hierarchy comparison. [Decision 0037](../../docs/cookbook/decisions/0037-journal-visual-direction.md) selects Warm Neutral + Four Lines as direction only. The [daily-modes packet](review/daily-modes.md) proposed quiet idle at this checkpoint. The later [Decision 0038](../../docs/cookbook/decisions/0038-quiet-idle-and-review-batch.md) selects it for the HTML default only; it does not supply participant/native evidence.
 
 Continue Personal Productivity Journal, Energy 1 / Rhythm 2 / Motion 2. Reduce idle visual weight only in the explicitly opened trial, preserve an active timer's prominence, and retain dated text-led history. No Flutter/API/token, dependency, provider, real-data or milestone checkbox changes.
 
@@ -94,4 +94,4 @@ Thirteen actual captures use Warm, 16px root text and DPR 1. Phone-shaped captur
 
 Other Purpose-Gate/Quality Locks remain outside this bounded edit: no palette, typography scale, shell/navigation, new cards/charts, glow/shadow or animation redesign. The quiet variant removes a surface only when inactive; it does not approve a new production component system.
 
-Next: owner chooses panel or quiet idle and reviews the remaining hierarchy observations. Any Flutter/token adoption must be a separately bounded task; M00-T09 remains unchecked.
+Subsequent checkpoint: Decision 0038 selects quiet idle as the HTML default and retains the panel comparison. Historical default/choice assertions above describe this review's earlier checkpoint, not the current default. Remaining human/native observations and any Flutter/token adoption require their own evidence/scope; M00-T09 remains unchecked.

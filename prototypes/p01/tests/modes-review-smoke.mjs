@@ -67,6 +67,9 @@ async function reload(layout='quiet') {
 
 try {
   page=await host.open(index);
+  await page.check(`document.documentElement.dataset.todayLayout==='quiet'`);
+  await page.navigate(`${index}?today-layout=panel`);
+  await page.ready();
   await page.check(`document.documentElement.dataset.todayLayout==='panel'`);
   await page.navigate(`${index}?today-layout=quiet`);
   await page.ready();

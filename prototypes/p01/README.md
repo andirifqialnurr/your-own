@@ -64,7 +64,7 @@ Local Chromium checks covered correction, deletion, day changes, coffee-only act
 
 ### Repeatable P03–P05 and hierarchy review
 
-The [daily-modes owner packet](review/daily-modes.md) compares the existing Today panel with an **opt-in quiet-idle trial** and captures Focus, Read and Intake in both themes. Normal `index.html` retains the panel; `?today-layout=quiet` opens the trial without saving a preference. This does not adopt a new hierarchy or Flutter tokens.
+The [daily-modes owner packet](review/daily-modes.md) compares the existing Today panel with a **quiet-idle variant**, now selected as the HTML default in [Decision 0038](../../docs/cookbook/decisions/0038-quiet-idle-and-review-batch.md), and captures Focus, Read and Intake in both themes. `?today-layout=panel` retains the historical comparison; `?today-layout=quiet` explicitly selects the default without saving a preference. Flutter tokens and native adoption are unchanged.
 
 ```bash
 node prototypes/p01/tests/modes-review-smoke.mjs "/path/to/chrome-headless-shell"
