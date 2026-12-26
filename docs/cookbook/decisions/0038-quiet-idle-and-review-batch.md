@@ -37,6 +37,30 @@ Each completed task gets its own checked, normally pushed commit. Stop after the
 
 Direct browser commands pass: `modes-review-smoke.mjs` (384 layouts, default quiet/explicit panel/explicit quiet), `today-progress-smoke.mjs` (336), `profile-smoke.mjs` (192), `money-review-smoke.mjs` (144 plus real exports), `poster-smoke.mjs` (144), and `circle-smoke.mjs` (192). All use the already-installed Chromium headless shell; no capture files are overwritten. The palette-capture phase explicitly requests `panel` to retain historical comparison provenance. Representative artifacts: `your-own-modes-review-Nsz4Lp`, `your-own-today-progress-g79okg`; each helper prints its temporary directory. Documentation/link and diff-whitespace checks pass. These are local HTML checks, not native, durable-data or task acceptance.
 
+## Completed batch and final regression
+
+| Task | Bounded result | Separate commit / evidence |
+|---|---|---|
+| 1 | Quiet-idle HTML default and retained panel comparison | `e724572`; checkpoint above |
+| 2 | Mutation focus restoration and repeatable keyboard checks | `833d0b2`; [finding/fix record](../../../prototypes/p01/FOCUS-RETURN-VALIDATION.md) |
+| 3 | Empty all-mode journal through first records, test-only | `f9f9b66`; [432-case evidence](../../../prototypes/p01/FIRST-RECORD-VALIDATION.md) |
+| 4 | Source-grounded Flutter appearance packet, no adoption | Fourth batch commit; [review and proposed slice](../flutter-appearance-adoption.md) |
+
+Each task is normally committed/pushed separately. Stop this batch after task 4. Future native/theme work requires its own approval and host prerequisites, not a fifth automatic task. Task 1's initial exchange labeling was corrected in task 2: the retained context is a paraphrase, not a claimed full verbatim quotation.
+
+Final source regression passes all eight permanent browser scripts: daily modes 384, Today/Progress 336, Money 144, P07 144, P08 192, P09 192, first records 432, plus focus-return interaction checks. **1,824 declared HTML layout cases**, not human participants or native tests. Final artifact directories, in the helper's printed temporary location:
+
+- `your-own-modes-review-4NlzP2`
+- `your-own-today-progress-3eiwOu`
+- `your-own-money-review-gdU5Ls`
+- `your-own-p07-1ZQF4l`
+- `your-own-p08-i95n3I`
+- `your-own-p09-x8zDCL`
+- `your-own-focus-return-OP0m7u`
+- `your-own-first-record-3gxrIr`
+
+Final application exception/log-error arrays are empty. All prototype JS/MJS syntax checks, docs/links and diff whitespace pass. The appearance packet records the separately executed 14 design-script entries, generated-token/asset/artwork checks and 36 common-color comparisons. No production/native source, dependency graph, policy deadline or milestone checkbox changes; 224 unique tasks and seven checked remain.
+
 ## Scoped Delivery Gate
 
 PASS for recording the decision and the HTML-default change only: R-02/R-15/R-16 concrete scope/copy; R-24 real prototype/comparison destinations; R-26/R-34/R-35 browser checks retain both layouts and themes; R-31/R-37 rationale and dials retained; R-36/R-38/C-5 contextual interpretation separated from absent human/native evidence. Direct source edits and documentation checks satisfy R-33. Other visual/interaction systems remain unchanged; full M00-T09 or application-wide sign-off is not implied.

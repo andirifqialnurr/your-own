@@ -168,6 +168,10 @@ node prototypes/p01/tests/circle-smoke.mjs "/path/to/chrome-headless-shell"
 
 The test writes sample screenshots and an own-post PNG download to its temporary directory. It also exercises privacy projections, 192 layout cases and unchanged personal totals. See [P09 validation and Delivery Gate](P09-VALIDATION.md). P01–P09 are now available for visual review; they are not nine completed production features or M00-T09 acceptance.
 
+## After this prototype batch
+
+The [Flutter appearance packet](../../docs/cookbook/flutter-appearance-adoption.md) records actual token/theme/component gaps and a proposed theme-only follow-up. It does not port these HTML modules or change production defaults. Decision 0038's four-task batch stops after that review.
+
 ## Assets
 
 The page references the existing [DM Sans font and OFL](../../apps/mobile/assets/fonts/README.md) and crops the existing [Hugeicons Free Stroke Rounded fixture](../../apps/mobile/test/goldens/README.md) in CSS. Keep the [MIT notice](../../apps/mobile/test/goldens/HUGEICONS-LICENSE.txt) with the fixture. Recheck icon positions if the golden changes.
